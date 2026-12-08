@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kosobkubrod — ฝึกทำข้อสอบใบขับขี่ & ทดสอบตาบอดสี</title>
+  <title>Kosobkubrod — Driving Exam & Color Blindness Test</title>
   <style>
     :root {
       --bg: #fafafa;
@@ -19,6 +19,8 @@
       --green-soft: #f0fdf4;
       --red: #dc2626;
       --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,9 +31,8 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    /* Navbar */
     nav {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -39,35 +40,31 @@
       z-index: 50;
     }
     .nav-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 0.9rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
     .brand {
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       letter-spacing: -0.02em;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      cursor: pointer;
-    }
-    .brand span {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.72rem;
-      padding: 0.15rem 0.5rem;
-      border-radius: 6px;
-      font-weight: 600;
+      gap: 0.65rem;
+      flex-wrap: wrap;
     }
     .nav-tabs {
       display: flex;
-      gap: 0.35rem;
+      gap: 0.3rem;
       background: #f3f4f6;
       padding: 0.25rem;
       border-radius: 10px;
@@ -77,7 +74,7 @@
       background: transparent;
       padding: 0.45rem 0.85rem;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -88,17 +85,35 @@
       color: var(--text);
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
+    .lang-switch {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
 
-    /* Container */
-    .container { max-width: 820px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+    .container { max-width: 860px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
     .view { display: none; animation: fadeIn 0.2s ease; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Hero & Cards */
-    .hero { margin-bottom: 1.75rem; }
-    .hero h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.35rem; }
-    .hero p { color: var(--muted); font-size: 0.95rem; }
+    .hero { margin-bottom: 1.5rem; }
+    .hero h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.35rem; }
+    .hero p { color: var(--muted); font-size: 0.94rem; }
 
     .card {
       background: var(--surface);
@@ -109,15 +124,14 @@
     }
     .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; }
 
-    /* Controls Grid */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-    label.field-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 0.4rem; }
-    select, input[type="number"] {
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    label.field-label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--muted); margin-bottom: 0.4rem; }
+    select {
       width: 100%;
       padding: 0.65rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       background: #fff;
       color: var(--text);
       outline: none;
@@ -132,12 +146,12 @@
       background: #f9fafb;
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin-top: 1rem;
+      margin-top: 0.75rem;
+      gap: 1rem;
     }
     .toggle-row span { font-size: 0.92rem; font-weight: 600; }
     .toggle-row small { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -154,14 +168,15 @@
       transition: 0.15s;
     }
     .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-block { width: 100%; margin-top: 1.25rem; }
     .btn-outline {
       background: #fff;
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-outline:hover { background: #f3f4f6; }
-    .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.85rem; }
+    .btn-outline:hover:not(:disabled) { background: #f3f4f6; }
+    .btn-sm { padding: 0.48rem 0.9rem; font-size: 0.85rem; }
 
     /* Quiz UI */
     .quiz-topbar {
@@ -169,7 +184,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 1rem;
-      gap: 0.75rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
     .badge {
@@ -177,9 +192,13 @@
       color: var(--text);
       padding: 0.25rem 0.7rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
     }
+    .badge-easy { background: var(--green-soft); color: var(--green); }
+    .badge-med { background: var(--amber-soft); color: var(--amber); }
+    .badge-hard { background: var(--red-soft); color: var(--red); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
     .timer-badge {
       background: var(--blue-soft);
       color: var(--blue);
@@ -190,7 +209,7 @@
       background: #e5e7eb;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
     }
     .progress-fill {
       height: 100%;
@@ -198,7 +217,41 @@
       width: 0%;
       transition: width 0.25s ease;
     }
-    .q-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.15rem; }
+    .q-text { font-size: 1.12rem; font-weight: 700; margin-bottom: 1rem; }
+
+    /* Visual Illustration Box */
+    .q-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0.75rem 0 1.25rem;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .q-visual svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .review-visual {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0.6rem 0 0.8rem;
+      padding: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-width: 100%;
+    }
+    .review-visual svg {
+      max-width: 240px;
+      height: auto;
+      display: block;
+    }
+
     .choices { display: flex; flex-direction: column; gap: 0.65rem; }
     .choice {
       text-align: left;
@@ -234,6 +287,8 @@
       margin-top: 1.5rem;
       padding-top: 1rem;
       border-top: 1px solid var(--border);
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     /* Color Blind Test */
@@ -255,18 +310,36 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 0.5rem;
       width: 100%;
-      max-width: 320px;
+      max-width: 350px;
     }
     .num-btn {
       padding: 0.75rem;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: #fff;
       border-radius: 10px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
+      transition: 0.12s;
     }
-    .num-btn:hover { background: #f3f4f6; }
+    .num-btn:hover:not(:disabled) { background: #f3f4f6; }
+    .num-btn:disabled { cursor: default; }
+    .num-btn.cb-ok { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+    .num-btn.cb-bad { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+
+    .cb-feedback {
+      width: 100%;
+      max-width: 480px;
+      margin-top: 1.15rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 11px;
+      font-size: 0.93rem;
+      text-align: left;
+      display: none;
+    }
+    .cb-feedback.show { display: block; }
+    .cb-feedback.pass { background: var(--green-soft); border: 1px solid #bbf7d0; color: #14532d; }
+    .cb-feedback.fail { background: var(--red-soft); border: 1px solid #fecaca; color: #7f1d1d; }
 
     /* Review & History */
     .stat-row {
@@ -285,10 +358,44 @@
     .stat-box .num { font-size: 1.4rem; font-weight: 800; }
     .stat-box .lbl { font-size: 0.8rem; color: var(--muted); }
     .review-item {
-      padding: 1rem 0;
+      padding: 1.1rem 0;
       border-bottom: 1px solid var(--border);
     }
     .review-item:last-child { border-bottom: none; }
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .history-row:last-child { border-bottom: none; }
+    .history-row:hover { background: #f8fafc; }
+    .filter-pills {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
     .tag-pass { color: var(--green); font-weight: 700; }
     .tag-fail { color: var(--red); font-weight: 700; }
     footer {
@@ -303,13 +410,17 @@
 
   <nav>
     <div class="nav-inner">
-      <div class="brand" onclick="switchView('home')">
-        Kosobkubrod <span>2026</span>
-      </div>
-      <div class="nav-tabs">
-        <button class="tab-btn active" data-tab="home" onclick="switchView('home')">ทำข้อสอบ</button>
-        <button class="tab-btn" data-tab="colorblind" onclick="switchView('colorblind')">ทดสอบตาบอดสี</button>
-        <button class="tab-btn" data-tab="history" onclick="switchView('history')">ประวัติคะแนน</button>
+      <div class="brand" onclick="switchView('home')">Kosobkubrod</div>
+      <div class="nav-right">
+        <div class="nav-tabs">
+          <button class="tab-btn active" data-tab="home" data-i18n="nav_exam" onclick="switchView('home')">ทำข้อสอบ</button>
+          <button class="tab-btn" data-tab="colorblind" data-i18n="nav_cb" onclick="switchView('colorblind')">ทดสอบตาบอดสี</button>
+          <button class="tab-btn" data-tab="history" data-i18n="nav_history" onclick="switchView('history')">ประวัติคะแนน</button>
+        </div>
+        <div class="lang-switch">
+          <button class="lang-btn active" id="lang-th" onclick="setLanguage('th')">TH</button>
+          <button class="lang-btn" id="lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
       </div>
     </div>
   </nav>
@@ -319,42 +430,51 @@
     <!-- VIEW 1: HOME / CONFIG -->
     <section id="view-home" class="view active">
       <div class="hero">
-        <h1>เตรียมสอบใบขับขี่ออนไลน์</h1>
-        <p>เลือกหมวดหมู่และรูปแบบการสอบที่ต้องการ เกณฑ์ผ่านการสอบข้อเขียนจริงคือ 90% (45/50 ข้อ)</p>
+        <h1 data-i18n="hero_title">เตรียมสอบใบขับขี่ออนไลน์</h1>
+        <p data-i18n="hero_sub">เลือกหมวดหมู่ ชุดข้อสอบย่อย ระดับความยาก และเปิดโหมดสลับข้อ (Shuffle) ได้ตามต้องการ เกณฑ์ผ่านสอบจริงคือ 90%</p>
       </div>
 
       <div class="card">
-        <div class="card-title">ตั้งค่าชุดแบบทดสอบ</div>
+        <div class="card-title" data-i18n="cfg_title">ตั้งค่าชุดแบบทดสอบ</div>
         <div class="grid-2">
           <div>
-            <label class="field-label" for="sel-category">หมวดหมู่ข้อสอบ</label>
-            <select id="sel-category">
-              <option value="all">รวมทุกหมวดหมู่ (สุ่มข้อสอบ)</option>
-              <option value="กฎหมายจราจร">กฎหมายจราจร</option>
-              <option value="ป้ายและเครื่องหมายจราจร">ป้ายและเครื่องหมายจราจร</option>
-              <option value="การขับขี่อย่างปลอดภัย">การขับขี่อย่างปลอดภัย</option>
-              <option value="การบำรุงรักษายานยนต์">การบำรุงรักษายานยนต์</option>
-            </select>
+            <label class="field-label" for="sel-category" data-i18n="lbl_cat">หมวดหมู่ข้อสอบ</label>
+            <select id="sel-category" onchange="updateSetDropdown()"></select>
           </div>
           <div>
-            <label class="field-label" for="sel-count">จำนวนข้อ</label>
-            <select id="sel-count">
-              <option value="5">5 ข้อ (ทบทวนด่วน)</option>
-              <option value="10" selected>10 ข้อ (ชุดมาตรฐาน)</option>
-              <option value="15">15 ข้อ (จัดเต็มทุกข้อในคลัง)</option>
-            </select>
+            <label class="field-label" for="sel-set" data-i18n="lbl_set">เลือกชุดข้อสอบ</label>
+            <select id="sel-set"></select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="sel-diff" data-i18n="lbl_diff">ระดับความยาก</label>
+            <select id="sel-diff"></select>
+          </div>
+          <div>
+            <label class="field-label" for="sel-filter-type" data-i18n="lbl_type">รูปแบบข้อสอบ</label>
+            <select id="sel-filter-type"></select>
           </div>
         </div>
 
         <div class="toggle-row">
           <div>
-            <span>โหมดจับเวลาสอบจริง</span>
-            <small>จำกัดเวลา 60 นาที และเฉลยทีเดียวหลังส่งข้อสอบ</small>
+            <span data-i18n="tog_shuffle_title">สลับลำดับข้อสอบและตัวเลือก (Shuffle)</span>
+            <small data-i18n="tog_shuffle_desc">สุ่มเรียงลำดับคำถามและสลับตำแหน่งตัวเลือก ก-ง ใหม่ทุกครั้งที่เริ่มทำ</small>
+          </div>
+          <input type="checkbox" id="chk-shuffle" checked style="width:18px;height:18px;cursor:pointer;" />
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <span data-i18n="tog_exam_title">โหมดสอบจริง (จับเวลา 60 นาที / เฉลยตอนจบ)</span>
+            <small data-i18n="tog_exam_desc">จำลองบรรยากาศห้องสอบจริง ไม่เฉลยระหว่างทำ และตรวจคำตอบทีเดียวหลังส่งข้อสอบ</small>
           </div>
           <input type="checkbox" id="chk-exam-mode" style="width:18px;height:18px;cursor:pointer;" />
         </div>
 
-        <button class="btn btn-block" onclick="startQuiz()">เริ่มทำแบบทดสอบ →</button>
+        <button class="btn btn-block" data-i18n="btn_start" onclick="startQuiz()">เริ่มทำแบบทดสอบ →</button>
       </div>
     </section>
 
@@ -362,8 +482,10 @@
     <section id="view-quiz" class="view">
       <div class="card">
         <div class="quiz-topbar">
-          <div>
-            <span class="badge" id="quiz-cat-badge">หมวดหมู่</span>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <span class="badge" id="quiz-cat-badge">Category</span>
+            <span class="badge" id="quiz-set-badge">Set</span>
+            <span class="badge" id="quiz-diff-badge">Level</span>
             <span class="badge" id="quiz-step-badge">1 / 10</span>
           </div>
           <span class="badge timer-badge" id="quiz-timer" style="display:none;">60:00</span>
@@ -373,12 +495,16 @@
           <div class="progress-fill" id="quiz-progress"></div>
         </div>
 
-        <div class="q-text" id="quiz-question">คำถาม</div>
+        <div class="q-text" id="quiz-question">Question</div>
+        <div class="q-visual" id="quiz-visual" style="display:none;"></div>
         <div class="choices" id="quiz-choices"></div>
         <div class="explain-box" id="quiz-explain"></div>
 
         <div class="quiz-footer">
-          <button class="btn btn-outline btn-sm" onclick="switchView('home')">← ออกจากชุดสอบ</button>
+          <div style="display:flex;gap:0.5rem;">
+            <button class="btn btn-outline btn-sm" data-i18n="btn_change_set" onclick="switchView('home')">← เปลี่ยนชุดสอบ</button>
+            <button class="btn btn-outline btn-sm" id="btn-prev-q" data-i18n="btn_prev" onclick="prevQuestion()">‹ ข้อก่อนหน้า</button>
+          </div>
           <button class="btn btn-sm" id="btn-next-q" onclick="nextQuestion()">ข้อถัดไป →</button>
         </div>
       </div>
@@ -388,57 +514,74 @@
     <section id="view-result" class="view">
       <div class="card">
         <div class="hero" style="margin-bottom:1rem;">
-          <h1 id="res-headline">สรุปผลการทดสอบ</h1>
-          <p id="res-sub">รายละเอียดคะแนนและเฉลยทบทวน</p>
+          <h1 data-i18n="res_title">สรุปผลการทดสอบ</h1>
+          <p data-i18n="res_sub">รายละเอียดคะแนนและเฉลยทบทวนครบทุกข้อ</p>
         </div>
 
         <div class="stat-row">
           <div class="stat-box">
             <div class="num" id="res-score">0/0</div>
-            <div class="lbl">คะแนนที่ได้</div>
+            <div class="lbl" data-i18n="stat_score">คะแนนที่ได้</div>
           </div>
           <div class="stat-box">
             <div class="num" id="res-pct">0%</div>
-            <div class="lbl">คิดเป็นร้อยละ</div>
+            <div class="lbl" data-i18n="stat_pct">คิดเป็นร้อยละ</div>
           </div>
           <div class="stat-box">
             <div class="num" id="res-status">-</div>
-            <div class="lbl">เกณฑ์ 90%</div>
+            <div class="lbl" data-i18n="stat_req">เกณฑ์ 90%</div>
           </div>
         </div>
 
-        <div style="display:flex;gap:0.75rem;margin-bottom:1.5rem;">
-          <button class="btn" style="flex:1;" onclick="startQuiz()">ทำชุดเดิมอีกครั้ง</button>
-          <button class="btn btn-outline" style="flex:1;" onclick="switchView('home')">เลือกหมวดใหม่</button>
+        <div style="display:flex;gap:0.75rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+          <button class="btn" style="flex:1;" data-i18n="btn_retry_set" onclick="startQuiz()">ทำชุดเดิมอีกครั้ง</button>
+          <button class="btn btn-outline" style="flex:1;" data-i18n="btn_new_set" onclick="switchView('home')">เลือกชุดอื่น</button>
         </div>
 
-        <div class="card-title">เฉลยละเอียดรายข้อ</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+          <div class="card-title" style="margin-bottom:0;" data-i18n="review_heading">เฉลยละเอียดรายข้อ</div>
+          <div class="filter-pills" style="margin-bottom:0;">
+            <button class="pill-btn active" id="res-filter-all" data-i18n="filter_all_q" onclick="setReviewFilter('all')">ทั้งหมด</button>
+            <button class="pill-btn" id="res-filter-wrong" data-i18n="filter_wrong_q" onclick="setReviewFilter('wrong')">เฉพาะข้อที่ผิด</button>
+          </div>
+        </div>
         <div id="review-list"></div>
       </div>
     </section>
 
     <!-- VIEW 4: COLOR BLINDNESS TEST -->
     <section id="view-colorblind" class="view">
-      <div class="hero">
-        <h1>แบบทดสอบตาบอดสี (Ishihara)</h1>
-        <p>มองแผ่นภาพวงกลมด้านล่าง แล้วเลือกตัวเลขที่คุณมองเห็นเพื่อทดสอบการแยกแยะสีเบื้องต้น</p>
+      <div class="hero" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <h1 data-i18n="cb_title">แบบทดสอบตาบอดสี (Ishihara)</h1>
+          <p data-i18n="cb_sub">มีทั้งหมด 10 แผ่นหลากชุดสี กดเลือกตัวเลขที่เห็น ระบบจะตรวจและบอกผลทันทีหลังเลือกแต่ละข้อ</p>
+        </div>
+        <button class="btn btn-outline btn-sm" data-i18n="btn_cb_reset" onclick="resetColorBlindTest()">เริ่มทดสอบใหม่</button>
       </div>
 
       <div class="card plate-wrap" id="cb-test-box">
-        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
-          <span class="badge" id="cb-step">แผ่นที่ 1 / 5</span>
-          <span class="badge" id="cb-score-live">ถูก 0 ข้อ</span>
+        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.5rem;">
+          <span class="badge" id="cb-step">แผ่นที่ 1 / 10</span>
+          <span class="badge" id="cb-type-badge">ชุดสีทดสอบ</span>
+          <span class="badge" id="cb-score-live">ถูก 0 / 10</span>
         </div>
 
-        <canvas id="ishihara" width="260" height="260"></canvas>
+        <canvas id="ishihara" width="270" height="270"></canvas>
 
         <div class="numpad" id="cb-options"></div>
+
+        <div class="cb-feedback" id="cb-feedback"></div>
+
+        <div style="margin-top:1.15rem;width:100%;max-width:350px;display:none;" id="cb-next-wrap">
+          <button class="btn btn-block" style="margin-top:0;" id="cb-next-btn" onclick="nextPlate()">แผ่นถัดไป →</button>
+        </div>
       </div>
 
       <div class="card" id="cb-result-box" style="display:none;text-align:center;">
         <h2 style="margin-bottom:0.5rem;" id="cb-res-title">ผลการทดสอบตาบอดสี</h2>
-        <p style="color:var(--muted);margin-bottom:1.25rem;" id="cb-res-desc"></p>
-        <button class="btn" onclick="initColorBlindTest()">ทดสอบใหม่อีกครั้ง</button>
+        <p style="color:var(--muted);margin-bottom:1.25rem;max-width:540px;margin-left:auto;margin-right:auto;" id="cb-res-desc"></p>
+        <div id="cb-summary-list" style="text-align:left;max-width:540px;margin:0 auto 1.5rem;"></div>
+        <button class="btn" data-i18n="btn_cb_reset_all" onclick="resetColorBlindTest()">เริ่มทดสอบใหม่ทั้งหมด</button>
       </div>
     </section>
 
@@ -446,180 +589,1103 @@
     <section id="view-history" class="view">
       <div class="hero" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
         <div>
-          <h1>ประวัติการทำข้อสอบ</h1>
-          <p>บันทึกสถิติการฝึกซ้อมล่าสุดของคุณบนเบราว์เซอร์นี้</p>
+          <h1 data-i18n="hist_title">ประวัติการทำข้อสอบ</h1>
+          <p data-i18n="hist_sub">กดที่รายการเพื่อดูรายละเอียดข้อที่ถูกและผิดย้อนหลัง (รวมทั้งข้อสอบใบขับขี่และทดสอบตาบอดสี)</p>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="clearHistory()">ล้างประวัติทั้งหมด</button>
+        <button class="btn btn-outline btn-sm" data-i18n="btn_clear_hist" onclick="clearHistory()">ล้างประวัติทั้งหมด</button>
       </div>
 
-      <div class="card" id="history-container"></div>
+      <div class="card" id="history-list-card">
+        <div class="filter-pills">
+          <button class="pill-btn active" id="hist-tab-all" data-i18n="hist_filter_all" onclick="setHistoryFilter('all')">ทั้งหมด</button>
+          <button class="pill-btn" id="hist-tab-exam" data-i18n="hist_filter_exam" onclick="setHistoryFilter('exam')">ข้อสอบใบขับขี่</button>
+          <button class="pill-btn" id="hist-tab-cb" data-i18n="hist_filter_cb" onclick="setHistoryFilter('cb')">ทดสอบตาบอดสี</button>
+        </div>
+        <div id="history-container"></div>
+      </div>
+
+      <!-- HISTORY DETAIL VIEW -->
+      <div class="card" id="history-detail-card" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;padding-bottom:0.85rem;border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-weight:800;font-size:1.1rem;" id="hd-title">รายละเอียดการสอบ</div>
+            <div style="font-size:0.84rem;color:var(--muted);" id="hd-meta">วันที่</div>
+          </div>
+          <button class="btn btn-outline btn-sm" data-i18n="btn_back_hist" onclick="closeHistoryDetail()">← กลับหน้ารวมประวัติ</button>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="num" id="hd-score">0/0</div>
+            <div class="lbl" data-i18n="stat_score">คะแนนที่ได้</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="hd-pct">0%</div>
+            <div class="lbl" data-i18n="stat_pct">คิดเป็นร้อยละ</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="hd-status">-</div>
+            <div class="lbl" data-i18n="stat_req">เกณฑ์ 90%</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+          <div class="card-title" style="margin-bottom:0;" data-i18n="review_heading">เฉลยละเอียดรายข้อ</div>
+          <div class="filter-pills" style="margin-bottom:0;">
+            <button class="pill-btn active" id="hd-filter-all" data-i18n="filter_all_q" onclick="setHistoryDetailFilter('all')">ทั้งหมด</button>
+            <button class="pill-btn" id="hd-filter-wrong" data-i18n="filter_wrong_q" onclick="setHistoryDetailFilter('wrong')">เฉพาะข้อที่ผิด</button>
+          </div>
+        </div>
+
+        <div id="hd-review-list"></div>
+      </div>
     </section>
 
   </main>
 
-  <footer>
+  <footer data-i18n="footer_text">
     Kosobkubrod — เว็บแอปฝึกทำข้อสอบใบขับขี่และทดสอบสายตาเบื้องต้น (ไม่เกี่ยวข้องกับกรมการขนส่งทางบก)
   </footer>
 
   <script>
-    // ==================== QUESTION BANK ====================
+    // ==================== SVG VISUALS LIBRARY (NO BROKEN LINKS) ====================
+    const VISUALS = {
+      lane_solid_dashed_yellow: `
+        <svg width="300" height="210" viewBox="0 0 300 210">
+          <rect width="300" height="210" rx="10" fill="#16a34a"/>
+          <rect x="42" y="0" width="216" height="210" fill="#475569"/>
+          <line x1="50" y1="0" x2="50" y2="210" stroke="#ffffff" stroke-width="4"/>
+          <line x1="250" y1="0" x2="250" y2="210" stroke="#ffffff" stroke-width="4"/>
+          <line x1="143" y1="0" x2="143" y2="210" stroke="#facc15" stroke-width="5"/>
+          <line x1="157" y1="0" x2="157" y2="210" stroke="#facc15" stroke-width="5" stroke-dasharray="16,12"/>
+          <g transform="translate(76, 52)">
+            <rect x="4" y="4" width="44" height="92" rx="12" fill="rgba(0,0,0,0.25)"/>
+            <rect x="0" y="0" width="44" height="92" rx="12" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+            <path d="M6 26 Q22 18 38 26 L35 42 L9 42 Z" fill="#0f172a"/>
+            <path d="M9 66 L35 66 L37 78 Q22 83 7 78 Z" fill="#0f172a"/>
+            <rect x="6" y="88" width="9" height="3" rx="1" fill="#ef4444"/>
+            <rect x="29" y="88" width="9" height="3" rx="1" fill="#ef4444"/>
+          </g>
+        </svg>`,
+
+      lane_double_solid_yellow: `
+        <svg width="300" height="210" viewBox="0 0 300 210">
+          <rect width="300" height="210" rx="10" fill="#15803d"/>
+          <rect x="42" y="0" width="216" height="210" fill="#475569"/>
+          <line x1="50" y1="0" x2="50" y2="210" stroke="#ffffff" stroke-width="4"/>
+          <line x1="250" y1="0" x2="250" y2="210" stroke="#ffffff" stroke-width="4"/>
+          <line x1="143" y1="0" x2="143" y2="210" stroke="#facc15" stroke-width="5"/>
+          <line x1="157" y1="0" x2="157" y2="210" stroke="#facc15" stroke-width="5"/>
+          <g transform="translate(76, 65)">
+            <rect x="0" y="0" width="44" height="92" rx="12" fill="#dc2626"/>
+            <path d="M6 26 Q22 18 38 26 L35 42 L9 42 Z" fill="#0f172a"/>
+            <path d="M9 66 L35 66 L37 78 Q22 83 7 78 Z" fill="#0f172a"/>
+          </g>
+        </svg>`,
+
+      curb_red_white: `
+        <svg width="300" height="180" viewBox="0 0 300 180">
+          <rect width="300" height="180" rx="10" fill="#e2e8f0"/>
+          <rect x="0" y="0" width="300" height="115" fill="#475569"/>
+          <line x1="0" y1="55" x2="300" y2="55" stroke="#ffffff" stroke-width="4" stroke-dasharray="20,16"/>
+          <rect x="0" y="115" width="50" height="18" fill="#dc2626"/>
+          <rect x="50" y="115" width="50" height="18" fill="#ffffff"/>
+          <rect x="100" y="115" width="50" height="18" fill="#dc2626"/>
+          <rect x="150" y="115" width="50" height="18" fill="#ffffff"/>
+          <rect x="200" y="115" width="50" height="18" fill="#dc2626"/>
+          <rect x="250" y="115" width="50" height="18" fill="#ffffff"/>
+          <text x="150" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">ขอบทางขาวสลับแดง</text>
+        </svg>`,
+
+      curb_yellow_white: `
+        <svg width="300" height="180" viewBox="0 0 300 180">
+          <rect width="300" height="180" rx="10" fill="#e2e8f0"/>
+          <rect x="0" y="0" width="300" height="115" fill="#475569"/>
+          <line x1="0" y1="55" x2="300" y2="55" stroke="#ffffff" stroke-width="4" stroke-dasharray="20,16"/>
+          <rect x="0" y="115" width="50" height="18" fill="#facc15"/>
+          <rect x="50" y="115" width="50" height="18" fill="#ffffff"/>
+          <rect x="100" y="115" width="50" height="18" fill="#facc15"/>
+          <rect x="150" y="115" width="50" height="18" fill="#ffffff"/>
+          <rect x="200" y="115" width="50" height="18" fill="#facc15"/>
+          <rect x="250" y="115" width="50" height="18" fill="#ffffff"/>
+          <text x="150" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">ขอบทางขาวสลับเหลือง</text>
+        </svg>`,
+
+      yellow_box: `
+        <svg width="260" height="210" viewBox="0 0 260 210">
+          <rect width="260" height="210" rx="10" fill="#cbd5e1"/>
+          <rect x="75" y="0" width="110" height="210" fill="#475569"/>
+          <rect x="0" y="55" width="260" height="100" fill="#475569"/>
+          <rect x="77" y="57" width="106" height="96" fill="none" stroke="#facc15" stroke-width="4"/>
+          <line x1="77" y1="57" x2="183" y2="153" stroke="#facc15" stroke-width="3.5"/>
+          <line x1="183" y1="57" x2="77" y2="153" stroke="#facc15" stroke-width="3.5"/>
+          <line x1="130" y1="57" x2="130" y2="153" stroke="#facc15" stroke-width="3"/>
+          <line x1="77" y1="105" x2="183" y2="105" stroke="#facc15" stroke-width="3"/>
+        </svg>`,
+
+      sign_end_restriction: `
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="74" fill="#ffffff" stroke="#334155" stroke-width="6"/>
+          <g stroke="#334155" stroke-width="3.5">
+            <line x1="36" y1="126" x2="126" y2="36"/>
+            <line x1="42" y1="132" x2="132" y2="42"/>
+            <line x1="48" y1="138" x2="138" y2="48"/>
+            <line x1="54" y1="144" x2="144" y2="54"/>
+          </g>
+        </svg>`,
+
+      sign_no_overtaking: `
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="74" fill="#ffffff" stroke="#dc2626" stroke-width="14"/>
+          <rect x="44" y="64" width="32" height="44" rx="6" fill="#dc2626"/>
+          <rect x="49" y="70" width="22" height="12" rx="2" fill="#ffffff"/>
+          <rect x="94" y="64" width="32" height="44" rx="6" fill="#111827"/>
+          <rect x="99" y="70" width="22" height="12" rx="2" fill="#ffffff"/>
+        </svg>`,
+
+      sign_give_way: `
+        <svg width="180" height="165" viewBox="0 0 180 165">
+          <polygon points="90,152 16,22 164,22" fill="#ffffff" stroke="#dc2626" stroke-width="14" stroke-linejoin="round"/>
+        </svg>`,
+
+      sign_slippery_road: `
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <polygon points="90,12 168,90 90,168 12,90" fill="#facc15" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="70" y="46" width="40" height="24" rx="5" fill="#111827"/>
+          <rect x="75" y="50" width="30" height="9" rx="2" fill="#facc15"/>
+          <path d="M74 74 C60 92, 96 104, 72 128" fill="none" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M106 74 C92 92, 128 104, 104 128" fill="none" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>`,
+
+      sign_narrow_both: `
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <polygon points="90,12 168,90 90,168 12,90" fill="#facc15" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M62 46 L62 74 L76 94 L76 134" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+          <path d="M118 46 L118 74 L104 94 L104 134" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+        </svg>`,
+
+      sign_turn_right_mandatory: `
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="74" fill="#2563eb" stroke="#ffffff" stroke-width="4"/>
+          <path d="M62 125 L62 78 Q62 66 74 66 L108 66" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+          <polygon points="128,66 102,48 102,84" fill="#ffffff"/>
+        </svg>`,
+
+      roundabout_priority: `
+        <svg width="260" height="210" viewBox="0 0 260 210">
+          <rect width="260" height="210" rx="10" fill="#e2e8f0"/>
+          <circle cx="130" cy="95" r="68" fill="#475569"/>
+          <circle cx="130" cy="95" r="30" fill="#16a34a"/>
+          <rect x="110" y="145" width="40" height="65" fill="#475569"/>
+          <g transform="translate(74, 72) rotate(-25)">
+            <rect width="24" height="40" rx="6" fill="#facc15"/>
+            <text x="12" y="25" text-anchor="middle" font-size="13" font-weight="900" fill="#111827">A</text>
+          </g>
+          <g transform="translate(122, 162)">
+            <rect width="24" height="40" rx="6" fill="#38bdf8"/>
+            <text x="12" y="25" text-anchor="middle" font-size="13" font-weight="900" fill="#111827">B</text>
+          </g>
+        </svg>`,
+
+      dash_oil_pressure: `
+        <svg width="200" height="140" viewBox="0 0 200 140">
+          <rect width="200" height="140" rx="12" fill="#0f172a"/>
+          <path d="M45 78 L65 62 L115 62 L132 72 L156 64 L162 72 L134 94 L62 94 Z" fill="none" stroke="#ef4444" stroke-width="5" stroke-linejoin="round"/>
+          <line x1="78" y1="52" x2="104" y2="52" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+          <line x1="91" y1="52" x2="91" y2="62" stroke="#ef4444" stroke-width="5"/>
+          <path d="M162 82 C162 82 169 92 169 97 A7 7 0 1 1 155 97 C155 92 162 82 162 82 Z" fill="#ef4444"/>
+        </svg>`,
+
+      dash_brake_warning: `
+        <svg width="200" height="140" viewBox="0 0 200 140">
+          <rect width="200" height="140" rx="12" fill="#0f172a"/>
+          <circle cx="100" cy="70" r="32" fill="none" stroke="#ef4444" stroke-width="5"/>
+          <path d="M62 42 A44 44 0 0 0 62 98" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+          <path d="M138 42 A44 44 0 0 1 138 98" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+          <text x="100" y="82" text-anchor="middle" font-size="34" font-weight="900" fill="#ef4444">!</text>
+        </svg>`
+    };
+
+    // ==================== BILINGUAL UI DICTIONARY ====================
+    let currentLang = "th";
+
+    const I18N = {
+      th: {
+        nav_exam: "ทำข้อสอบ",
+        nav_cb: "ทดสอบตาบอดสี",
+        nav_history: "ประวัติคะแนน",
+        hero_title: "เตรียมสอบใบขับขี่ออนไลน์",
+        hero_sub: "เลือกหมวดหมู่ ชุดข้อสอบย่อย ระดับความยาก และเปิดโหมดสลับข้อ (Shuffle) ได้ตามต้องการ เกณฑ์ผ่านสอบจริงคือ 90%",
+        cfg_title: "ตั้งค่าชุดแบบทดสอบ",
+        lbl_cat: "หมวดหมู่ข้อสอบ",
+        lbl_set: "เลือกชุดข้อสอบ",
+        lbl_diff: "ระดับความยาก",
+        lbl_type: "รูปแบบข้อสอบ",
+        tog_shuffle_title: "สลับลำดับข้อสอบและตัวเลือก (Shuffle)",
+        tog_shuffle_desc: "สุ่มเรียงลำดับคำถามและสลับตำแหน่งตัวเลือก ก-ง ใหม่ทุกครั้งที่เริ่มทำ",
+        tog_exam_title: "โหมดสอบจริง (จับเวลา 60 นาที / เฉลยตอนจบ)",
+        tog_exam_desc: "จำลองบรรยากาศห้องสอบจริง ไม่เฉลยระหว่างทำ และตรวจคำตอบทีเดียวหลังส่งข้อสอบ",
+        btn_start: "เริ่มทำแบบทดสอบ →",
+        btn_change_set: "← เปลี่ยนชุดสอบ",
+        btn_prev: "‹ ข้อก่อนหน้า",
+        btn_next: "ข้อถัดไป →",
+        btn_submit: "ส่งข้อสอบและดูผล",
+        res_title: "สรุปผลการทดสอบ",
+        res_sub: "รายละเอียดคะแนนและเฉลยทบทวนครบทุกข้อ",
+        stat_score: "คะแนนที่ได้",
+        stat_pct: "คิดเป็นร้อยละ",
+        stat_req: "เกณฑ์ 90%",
+        btn_retry_set: "ทำชุดเดิมอีกครั้ง",
+        btn_new_set: "เลือกชุดอื่น",
+        review_heading: "เฉลยละเอียดรายข้อ",
+        filter_all_q: "ทั้งหมด",
+        filter_wrong_q: "เฉพาะข้อที่ผิด",
+        cb_title: "แบบทดสอบตาบอดสี (Ishihara)",
+        cb_sub: "มีทั้งหมด 10 แผ่นหลากชุดสี กดเลือกตัวเลขที่เห็น ระบบจะตรวจและบอกผลทันทีหลังเลือกแต่ละข้อ",
+        btn_cb_reset: "เริ่มทดสอบใหม่",
+        btn_cb_reset_all: "เริ่มทดสอบใหม่ทั้งหมด",
+        hist_title: "ประวัติการทำข้อสอบ",
+        hist_sub: "กดที่รายการเพื่อดูรายละเอียดข้อที่ถูกและผิดย้อนหลัง (รวมทั้งข้อสอบใบขับขี่และทดสอบตาบอดสี)",
+        btn_clear_hist: "ล้างประวัติทั้งหมด",
+        btn_back_hist: "← กลับหน้ารวมประวัติ",
+        hist_filter_all: "ทั้งหมด",
+        hist_filter_exam: "ข้อสอบใบขับขี่",
+        hist_filter_cb: "ทดสอบตาบอดสี",
+        badge_exam_type: "ข้อสอบใบขับขี่",
+        badge_cb_type: "ทดสอบตาบอดสี",
+        click_to_inspect: "กดเพื่อดูเฉลยย้อนหลัง ›",
+        footer_text: "Kosobkubrod — เว็บแอปฝึกทำข้อสอบใบขับขี่และทดสอบสายตาเบื้องต้น (ไม่เกี่ยวข้องกับกรมการขนส่งทางบก)",
+        all_cats: "รวมทุกหมวดหมู่",
+        all_sets: "รวมทุกชุดในหมวดนี้",
+        set_prefix: "ชุดที่",
+        diff_all: "ทุกระดับความยาก",
+        diff_easy: "ระดับง่าย",
+        diff_medium: "ระดับปานกลาง",
+        diff_hard: "ระดับยาก",
+        type_all: "ทั้งหมด (มีรูปภาพ + ข้อความ)",
+        type_visual: "เฉพาะข้อสอบที่มีรูปภาพประกอบ",
+        type_text: "เฉพาะข้อสอบข้อความล้วน",
+        pass_label: "ผ่านเกณฑ์",
+        fail_label: "ไม่ผ่านเกณฑ์",
+        alert_choose: "กรุณาเลือกคำตอบก่อนไปข้อถัดไป",
+        alert_empty: "ไม่พบข้อสอบที่ตรงกับเงื่อนไขที่เลือก กรุณาเปลี่ยนตัวกรองใหม่",
+        prefixes: ["ก.", "ข.", "ค.", "ง."],
+        your_ans: "คำตอบของคุณ:",
+        right_ans: "คำตอบที่ถูกต้อง:",
+        explain_lbl: "คำอธิบาย:",
+        unanswered: "ไม่ได้ตอบ",
+        correct_tag: "ถูก",
+        wrong_tag: "ผิด",
+        no_history: "ยังไม่มีประวัติการทำข้อสอบ ลองทำแบบทดสอบชุดแรกหรือทดสอบตาบอดสีดูได้เลย",
+        no_wrong_items: "ยอดเยี่ยม! ไม่มีข้อที่ตอบผิดในชุดนี้"
+      },
+      en: {
+        nav_exam: "Practice Exam",
+        nav_cb: "Color Blind Test",
+        nav_history: "Score History",
+        hero_title: "Online Driving License Exam Prep",
+        hero_sub: "Choose a topic, exam set, difficulty level, and toggle Shuffle mode anytime. Passing score is 90%.",
+        cfg_title: "Configure Test Set",
+        lbl_cat: "Exam Category",
+        lbl_set: "Select Exam Set",
+        lbl_diff: "Difficulty Level",
+        lbl_type: "Question Format",
+        tog_shuffle_title: "Shuffle Questions & Choices",
+        tog_shuffle_desc: "Randomize question order and A-D choice positions every time you start",
+        tog_exam_title: "Real Exam Mode (60-Min Timer / Grade at End)",
+        tog_exam_desc: "Simulate real test conditions without instant hints until submission",
+        btn_start: "Start Practice Test →",
+        btn_change_set: "← Change Set",
+        btn_prev: "‹ Previous",
+        btn_next: "Next Question →",
+        btn_submit: "Submit & View Results",
+        res_title: "Test Summary",
+        res_sub: "Detailed score breakdown and full explanations",
+        stat_score: "Score",
+        stat_pct: "Percentage",
+        stat_req: "Pass (90%)",
+        btn_retry_set: "Retry Same Set",
+        btn_new_set: "Choose Another Set",
+        review_heading: "Detailed Question Review",
+        filter_all_q: "All Items",
+        filter_wrong_q: "Wrong Answers Only",
+        cb_title: "Ishihara Color Blindness Test",
+        cb_sub: "10 diverse color plates. Select the number you see for instant feedback after every plate.",
+        btn_cb_reset: "Restart Test",
+        btn_cb_reset_all: "Restart Full Test",
+        hist_title: "Exam Score History",
+        hist_sub: "Click any record to inspect right and wrong answers (includes both Driving Exam & Color Blind Test)",
+        btn_clear_hist: "Clear All History",
+        btn_back_hist: "← Back to History List",
+        hist_filter_all: "All Records",
+        hist_filter_exam: "Driving Exam",
+        hist_filter_cb: "Color Blind Test",
+        badge_exam_type: "Driving Exam",
+        badge_cb_type: "Color Blind Test",
+        click_to_inspect: "Click to inspect review ›",
+        footer_text: "Kosobkubrod — Practice Driving Exam & Vision Screening Web App (Not affiliated with DLT)",
+        all_cats: "All Categories",
+        all_sets: "All Sets in This Category",
+        set_prefix: "Set",
+        diff_all: "All Difficulty Levels",
+        diff_easy: "Easy",
+        diff_medium: "Medium",
+        diff_hard: "Hard",
+        type_all: "All (Visual + Text Questions)",
+        type_visual: "Visual / Image Questions Only",
+        type_text: "Text-Only Questions",
+        pass_label: "PASSED",
+        fail_label: "FAILED",
+        alert_choose: "Please select an answer before proceeding.",
+        alert_empty: "No questions match the selected filters. Please adjust your selection.",
+        prefixes: ["A.", "B.", "C.", "D."],
+        your_ans: "Your answer:",
+        right_ans: "Correct answer:",
+        explain_lbl: "Explanation:",
+        unanswered: "Unanswered",
+        correct_tag: "Correct",
+        wrong_tag: "Wrong",
+        no_history: "No exam history yet. Start your first practice set or color blind test!",
+        no_wrong_items: "Awesome! You had zero wrong answers in this session."
+      }
+    };
+
+    const CATEGORIES = [
+      { id: "signs", th: "ป้ายและเครื่องหมายจราจร", en: "Traffic Signs & Road Markings" },
+      { id: "law", th: "กฎหมายจราจรทางบก", en: "Traffic Laws & Regulations" },
+      { id: "safety", th: "การขับขี่อย่างปลอดภัย", en: "Safe Driving Practices" },
+      { id: "maintenance", th: "การบำรุงรักษายานยนต์", en: "Vehicle Maintenance" }
+    ];
+
+    // ==================== BILINGUAL QUESTION BANK WITH SETS & VISUALS ====================
     const QUESTION_BANK = [
+      // ==================== CATEGORY 1: SIGNS & MARKINGS (SET 1 & SET 2) ====================
       {
-        cat: "กฎหมายจราจร",
-        q: "การขับรถผ่านทางร่วมทางแยกที่มีสัญญาณจราจรไฟกระพริบสีเหลือง ผู้ขับขี่ต้องปฏิบัติอย่างไร?",
-        choices: [
-          "ลดความเร็วของรถลงและผ่านทางเดินรถนั้นไปด้วยความระมัดระวัง",
-          "หยุดรถหลังเส้นให้รถหยุดจนกว่าจะปลอดภัยแล้วค่อยไป",
-          "จอดรถข้างทางรอดูทิศทางก่อน",
-          "เพิ่มความเร็วของรถและผ่านทางเดินรถนั้นไปโดยเร็ว"
-        ],
-        ans: 0,
-        exp: "ไฟกระพริบสีเหลืองอำพันหมายถึงให้ผู้ขับขี่ลดความเร็วของรถลงและผ่านทางเดินรถนั้นไปด้วยความระมัดระวัง"
+        id: "s1_1", cat: "signs", set: 1, diff: "medium", visual: "lane_solid_dashed_yellow",
+        th: {
+          q: "จากภาพเส้นแบ่งช่องทางบนพื้นถนน รถคันสีน้ำเงินสามารถปฏิบัติอย่างไรได้บ้าง?",
+          choices: [
+            "ผู้ขับขี่กลับรถได้",
+            "ห้ามผู้ขับขี่แซงเข้าไปในทางเดินรถด้านขวา",
+            "ผู้ขับขี่เลี้ยวขวาได้",
+            "ผู้ขับขี่จอดรถได้"
+          ],
+          exp: "ฝั่งรถสีน้ำเงินอยู่ติดกับเส้นทึบสีเหลือง จึงห้ามขับผ่านหรือคร่อมเส้นทึบเพื่อแซงเข้าไปในทางเดินรถด้านขวา ส่วนฝั่งตรงข้ามที่เป็นเส้นประสามารถแซงได้เมื่อปลอดภัย"
+        },
+        en: {
+          q: "Based on the road markings shown, what rule applies to the blue car?",
+          choices: [
+            "The driver may make a U-turn",
+            "Overtaking into the right lane is prohibited",
+            "The driver may turn right across the line",
+            "The driver may park along the center line"
+          ],
+          exp: "The blue car is on the solid yellow line side, so crossing or overtaking into the oncoming right lane is strictly prohibited."
+        },
+        ans: 1
       },
       {
-        cat: "กฎหมายจราจร",
-        q: "การขับรถแซงรถคันหน้าต้องแซงด้านขวามือ ยกเว้นกรณีใดที่สามารถแซงด้านซ้ายมือได้?",
-        choices: [
-          "เมื่อรถที่จะถูกแซงกำลังเลี้ยวขวา หรือให้สัญญาณว่าจะเลี้ยวขวา",
-          "แซงในทางเดินรถช่องทางเดียวเมื่อเห็นว่าไหล่ทางกว้าง",
-          "แซงขณะรถวิ่งบนสะพาน",
-          "แซงในช่องทางซ้ายเมื่ออยู่ในเขตชุมชน"
-        ],
-        ans: 0,
-        exp: "กฎหมายอนุญาตให้แซงซ้ายได้เมื่อรถคันหน้ากำลังเลี้ยวขวาหรือเปิดไฟเลี้ยวขวา หรือในทางเดินรถที่มี 2 ช่องทางขึ้นไปในทิศทางเดียวกันเมื่อปลอดภัย"
+        id: "s1_2", cat: "signs", set: 1, diff: "easy", visual: "sign_end_restriction",
+        th: {
+          q: "เมื่อพบเครื่องหมายจราจรนี้ ผู้ขับขี่ต้องปฏิบัติอย่างไร?",
+          choices: [
+            "ห้ามเลี้ยวขวา",
+            "ให้ใช้ความเร็วเพิ่มขึ้น",
+            "ให้เลี้ยวซ้าย",
+            "สุดเขตบังคับ"
+          ],
+          exp: "ป้ายวงกลมพื้นสีขาวมีแถบเส้นเฉียงสีดำพาดผ่าน หมายถึง 'สุดเขตบังคับ' เป็นการสิ้นสุดข้อบังคับของป้ายก่อนหน้า"
+        },
+        en: {
+          q: "What does this circular traffic sign indicate?",
+          choices: [
+            "No right turn",
+            "Minimum speed limit",
+            "Turn left only",
+            "End of all prior restrictions"
+          ],
+          exp: "A white circular sign with diagonal black stripes indicates the end of previously imposed traffic restrictions."
+        },
+        ans: 3
       },
       {
-        cat: "กฎหมายจราจร",
-        q: "บริเวณใดห้ามแซงรถคันอื่นโดยเด็ดขาด?",
-        choices: [
-          "ทางตรงที่ทัศนวิสัยชัดเจน",
-          "ทางที่ปลอดภัยและมีเส้นประ",
-          "ทางโค้งรัศมีแคบ ทางขึ้นสะพาน หรือทางชัน",
-          "ทางหลวงแผ่นดินนอกเขตเมือง"
-        ],
-        ans: 2,
-        exp: "ห้ามแซงขณะขึ้นทางชัน ขึ้นสะพาน อยู่ในทางโค้ง หรือภายในระยะ 30 เมตรก่อนถึงทางข้าม ทางแยก และวงเวียน"
+        id: "s1_3", cat: "signs", set: 1, diff: "easy", visual: "sign_no_overtaking",
+        th: {
+          q: "จากภาพป้ายจราจรนี้ หมายความว่าอย่างไร?",
+          choices: [
+            "ห้ามแซงรถคันอื่น",
+            "ห้ามรถทุกชนิดผ่าน",
+            "ห้ามจอดรถ",
+            "ทางเดินรถทางเดียว"
+          ],
+          exp: "ป้ายวงกลมพื้นขาวขอบแดงมีรูปรถยนต์สีแดงอยู่ด้านซ้ายของรถยนต์สีดำ หมายถึง 'ห้ามแซง'"
+        },
+        en: {
+          q: "What is the meaning of this traffic sign?",
+          choices: [
+            "No overtaking",
+            "Road closed to all vehicles",
+            "No parking",
+            "One-way street"
+          ],
+          exp: "A red-bordered circular sign showing a red car beside a black car means overtaking is prohibited."
+        },
+        ans: 0
       },
       {
-        cat: "กฎหมายจราจร",
-        q: "ผู้ขับขี่ต้องเปิดไฟหน้าหรือไฟท้ายรถให้รถคันอื่นเห็นได้ในระยะไม่น้อยกว่าเท่าใด?",
-        choices: ["150 เมตร", "100 เมตร", "60 เมตร", "120 เมตร"],
-        ans: 0,
-        exp: "ในเวลาที่มีแสงสว่างไม่เพียงพอ ต้องเปิดไฟหน้าและไฟท้ายให้รถคันอื่นมองเห็นได้ในระยะไม่น้อยกว่า 150 เมตร"
+        id: "s1_4", cat: "signs", set: 1, diff: "easy", visual: "curb_red_white",
+        th: {
+          q: "เครื่องหมายจราจรบริเวณขอบทางเท้า 'สีขาวสลับแดง' ดังภาพ หมายความว่าอย่างไร?",
+          choices: [
+            "ห้ามจอดรถทุกชนิดตลอดเวลา",
+            "หยุดรับ-ส่งผู้โดยสารได้ไม่เกิน 5 นาที",
+            "จอดได้เฉพาะวันคู่",
+            "จุดจอดรถแท็กซี่"
+          ],
+          exp: "ขอบทางเท้าทาสีขาวสลับแดง หมายถึงห้ามหยุดรถหรือจอดรถทุกชนิดตลอดเวลา"
+        },
+        en: {
+          q: "What do alternating red and white curb markings indicate?",
+          choices: [
+            "No stopping or parking at any time",
+            "Drop-off allowed for up to 5 minutes",
+            "Parking allowed on even days only",
+            "Taxi stand zone"
+          ],
+          exp: "Red and white painted curbs prohibit both stopping and parking at all times."
+        },
+        ans: 0
       },
       {
-        cat: "กฎหมายจราจร",
-        q: "ห้ามมิให้ผู้ขับขี่จอดรถในระยะกี่เมตรจากทางร่วมทางแยก?",
-        choices: ["5 เมตร", "10 เมตร", "15 เมตร", "20 เมตร"],
-        ans: 1,
-        exp: "ตาม พ.ร.บ. จราจรทางบก ห้ามจอดรถในทางร่วมทางแยก หรือในระยะ 10 เมตรจากทางร่วมทางแยก"
+        id: "s1_5", cat: "signs", set: 1, diff: "medium", visual: "sign_give_way",
+        th: {
+          q: "เมื่อพบป้ายจราจรรูปสามเหลี่ยมด้านเท่าปลายแหลมชี้ลงดังภาพ ผู้ขับขี่ต้องปฏิบัติอย่างไร?",
+          choices: [
+            "ให้ทางแก่รถและคนเดินเท้าในทางขวางหน้าผ่านไปก่อน",
+            "เร่งความเร็วผ่านทางแยกไปก่อน",
+            "ห้ามเลี้ยวซ้ายและห้ามเลี้ยวขวา",
+            "เป็นเขตชุมชนให้ใช้เสียงแตรเตือน"
+          ],
+          exp: "ป้ายรูปสามเหลี่ยมปลายแหลมชี้ลง คือป้าย 'ให้ทาง' ผู้ขับขี่ต้องชะลอและให้ทางรถบนถนนสายหลักผ่านไปก่อน"
+        },
+        en: {
+          q: "How must a driver react when approaching this inverted triangle sign?",
+          choices: [
+            "Yield / Give way to traffic and pedestrians on the intersecting road",
+            "Accelerate to clear the intersection quickly",
+            "No left or right turns allowed",
+            "Sound horn to warn approaching vehicles"
+          ],
+          exp: "The inverted red-and-white triangle is the Give Way (Yield) sign requiring drivers to yield right-of-way."
+        },
+        ans: 0
       },
       {
-        cat: "ป้ายและเครื่องหมายจราจร",
-        q: "ป้ายจราจรที่มีพื้นสีขาว ขอบสีแดง เป็นรูปวงกลม ส่วนใหญ่หมายถึงป้ายประเภทใด?",
-        choices: ["ป้ายเตือน", "ป้ายบังคับ", "ป้ายแนะนำ", "ป้ายเขตก่อสร้าง"],
-        ans: 1,
-        exp: "ป้ายบังคับ (เช่น ห้ามเข้า ห้ามเลี้ยว จำกัดความเร็ว) มักมีลักษณะเป็นวงกลม พื้นขาว ขอบแดง"
+        id: "s2_1", cat: "signs", set: 2, diff: "medium", visual: "lane_double_solid_yellow",
+        th: {
+          q: "จากภาพเส้นแบ่งทิศทางจราจร 'เส้นทึบสีเหลืองคู่' กลางถนน หมายความว่าอย่างไร?",
+          choices: [
+            "ห้ามรถทุกชนิดขับผ่านหรือคร่อมเส้นโดยเด็ดขาด",
+            "แซงได้เมื่อไม่มีรถสวนทางมา",
+            "เป็นช่องทางสำหรับรถจักรยานยนต์",
+            "สามารถกลับรถได้ทุกจุด"
+          ],
+          exp: "เส้นทึบสีเหลืองคู่ ห้ามรถทุกชนิดขับผ่านหรือคร่อมเส้นโดยเด็ดขาดทั้งสองฝั่งจราจร"
+        },
+        en: {
+          q: "What do double solid yellow center lines indicate?",
+          choices: [
+            "Crossing or straddling the lines is strictly prohibited from both directions",
+            "Overtaking is permitted when no oncoming traffic is visible",
+            "Dedicated motorcycle lane",
+            "U-turns are permitted anywhere along the line"
+          ],
+          exp: "Double solid yellow lines prohibit vehicles in either direction from crossing or overtaking across the center line."
+        },
+        ans: 0
       },
       {
-        cat: "ป้ายและเครื่องหมายจราจร",
-        q: "ป้ายเตือน (เช่น ทางโค้ง ทางแยก ระวังสัตว์) มีลักษณะรูปทรงและสีมาตรฐานอย่างไร?",
-        choices: [
-          "สี่เหลี่ยมขนมเปียกปูน พื้นสีเหลือง ขอบสีดำ",
-          "วงกลม พื้นสีน้ำเงิน สัญลักษณ์สีขาว",
-          "แปดเหลี่ยม พื้นสีแดง ตัวอักษรสีขาว",
-          "สี่เหลี่ยมผืนผ้า พื้นสีเขียว"
-        ],
-        ans: 0,
-        exp: "ป้ายเตือนทั่วไปเป็นรูปสี่เหลี่ยมขนมเปียกปูน พื้นสีเหลือง ขอบและสัญลักษณ์สีดำ"
+        id: "s2_2", cat: "signs", set: 2, diff: "medium", visual: "yellow_box",
+        th: {
+          q: "เครื่องหมายเส้นทแยงสีเหลือง (Yellow Box) กลางทางแยกดังภาพ หมายความว่าอย่างไร?",
+          choices: [
+            "ห้ามหยุดรถภายในกรอบเส้นทแยงสีเหลือง ยกเว้นรถที่รอเลี้ยวขวา",
+            "จุดจอดรถฉุกเฉิน",
+            "พื้นที่สำหรับรถโดยสารประจำทางหยุดรับส่งคน",
+            "ให้รถทุกคันหยุดรอสัญญาณไฟภายในกรอบ"
+          ],
+          exp: "ห้ามหยุดรถภายในกรอบเส้นทแยงสีเหลืองเพื่อไม่ให้กีดขวางทางแยก ยกเว้นรถที่กำลังรอเลี้ยวขวา"
+        },
+        en: {
+          q: "What is the rule for a yellow crisscross box junction shown in the diagram?",
+          choices: [
+            "Do not stop inside the yellow box unless waiting to turn right",
+            "Emergency breakdown parking zone",
+            "Bus stop loading area",
+            "All vehicles must stop inside the box at a red light"
+          ],
+          exp: "Drivers must not enter or stop inside a yellow box junction unless their exit is clear or they are waiting to turn right."
+        },
+        ans: 0
       },
       {
-        cat: "ป้ายและเครื่องหมายจราจร",
-        q: "เส้นทึบสีเหลืองคู่กลางถนน หมายความว่าอย่างไร?",
-        choices: [
-          "ห้ามรถทุกชนิดขับผ่านหรือคร่อมเส้นโดยเด็ดขาด",
-          "แซงได้เมื่อไม่มีรถสวนมา",
-          "เป็นช่องทางสำหรับรถจักรยานยนต์",
-          "ให้จอดรถชิดขอบทางด้านขวาได้"
-        ],
-        ans: 0,
-        exp: "เส้นทึบสีเหลืองคู่แบ่งทิศทางจราจร ห้ามรถทุกชนิดขับผ่านหรือคร่อมเส้นโดยเด็ดขาด"
+        id: "s2_3", cat: "signs", set: 2, diff: "hard", visual: "curb_yellow_white",
+        th: {
+          q: "เครื่องหมายบริเวณขอบทางเท้า 'สีขาวสลับเหลือง' ดังภาพ หมายความว่าอย่างไร?",
+          choices: [
+            "ห้ามจอดรถทุกชนิด เว้นแต่หยุดรับ-ส่งคนหรือสิ่งของชั่วขณะโดยมิชักช้า",
+            "ห้ามหยุดและห้ามจอดตลอด 24 ชั่วโมง",
+            "จอดค้างคืนได้ฟรี",
+            "ห้ามเฉพาะรถบรรทุกขนาดใหญ่"
+          ],
+          exp: "ขาว-เหลือง หมายถึงห้ามจอดรถทุกชนิด แต่สามารถหยุดรับ-ส่งคนหรือสิ่งของชั่วคราวได้โดยไม่ชักช้า"
+        },
+        en: {
+          q: "What do alternating yellow and white curb markings mean?",
+          choices: [
+            "No parking, except brief stopping to load/unload passengers or goods",
+            "No stopping or parking 24 hours a day",
+            "Free overnight parking zone",
+            "Heavy trucks prohibited only"
+          ],
+          exp: "Yellow and white curbs prohibit parking, while allowing brief stops for passenger drop-off or loading."
+        },
+        ans: 0
       },
       {
-        cat: "ป้ายและเครื่องหมายจราจร",
-        q: "หากป้ายจราจรบนถนนกับความเคยชินของผู้ขับขี่ไม่ตรงกัน ควรยึดสิ่งใดเป็นหลัก?",
-        choices: [
-          "ความเคยชินในการขับเส้นทางนั้น",
-          "ความเร็วของรถคันหน้า",
-          "ป้ายและเครื่องหมายจราจรที่ปรากฏ",
-          "สัญญาณแตรจากรถคันหลัง"
-        ],
-        ans: 2,
-        exp: "ผู้ขับขี่ต้องปฏิบัติตามสัญญาณและเครื่องหมายจราจรที่ปรากฏบนทางเป็นหลักเสมอ"
+        id: "s2_4", cat: "signs", set: 2, diff: "easy", visual: "sign_slippery_road",
+        th: {
+          q: "ป้ายเตือนรูปสี่เหลี่ยมขนมเปียกปูนพื้นเหลืองดังภาพ เตือนให้ระวังอันตรายใดข้างหน้า?",
+          choices: [
+            "ทางลื่น ให้ลดความเร็วและระมัดระวังการเบรก",
+            "ทางคดเคี้ยวหลายโค้ง",
+            "ระวังหินร่วงจากภูเขา",
+            "ทางขึ้นลาดชัน"
+          ],
+          exp: "ป้ายเตือน 'ทางลื่น' ให้ผู้ขับขี่ลดความเร็ว ไม่เบรกหรือหักพวงมาลัยกะทันหัน"
+        },
+        en: {
+          q: "What hazard does this yellow diamond warning sign indicate?",
+          choices: [
+            "Slippery road ahead — reduce speed and brake gently",
+            "Winding road with multiple curves",
+            "Falling rocks ahead",
+            "Steep uphill grade"
+          ],
+          exp: "This sign warns of a slippery road surface ahead; drivers should slow down and avoid sudden braking."
+        },
+        ans: 0
       },
       {
-        cat: "การขับขี่อย่างปลอดภัย",
-        q: "เมื่อเตรียมขับรถแซงรถคันหน้า ควรปฏิบัติเช่นไรเป็นอันดับแรก?",
-        choices: [
-          "ให้สัญญาณไฟเลี้ยวก่อนเสมอ",
-          "มองกระจกหลังและกระจกข้างเพื่อเช็กความปลอดภัย",
-          "เร่งเครื่องยนต์แล้วหักพวงมาลัยทันที",
-          "เปิดไฟฉุกเฉินเพื่อเตือนรถคันหน้า"
-        ],
-        ans: 1,
-        exp: "ต้องมองกระจกหลังและกระจกข้างก่อนเพื่อให้แน่ใจว่าไม่มีรถกำลังแซงเราขึ้นมา แล้วจึงเปิดไฟเลี้ยวขวา"
+        id: "s2_5", cat: "signs", set: 2, diff: "medium", visual: "sign_turn_right_mandatory",
+        th: {
+          q: "ป้ายวงกลมพื้นสีน้ำเงินลูกศรสีขาวดังภาพ หมายความว่าอย่างไร?",
+          choices: [
+            "บังคับให้รถเลี้ยวขวาเท่านั้น",
+            "เตือนข้างหน้ามีทางโค้งขวา",
+            "แนะนำเส้นทางลัดไปทางขวา",
+            "ห้ามเลี้ยวขวา"
+          ],
+          exp: "ป้ายวงกลมพื้นสีน้ำเงินเป็นป้ายบังคับทิศทาง หมายถึงบังคับให้ผู้ขับขี่เลี้ยวขวาเท่านั้น"
+        },
+        en: {
+          q: "What does this blue circular sign with a white right arrow mean?",
+          choices: [
+            "Mandatory right turn only",
+            "Warning: sharp right curve ahead",
+            "Recommended detour to the right",
+            "No right turn"
+          ],
+          exp: "Blue circular signs with white arrows indicate mandatory directions; drivers must turn right."
+        },
+        ans: 0
+      },
+
+      // ==================== CATEGORY 2: TRAFFIC LAWS (SET 1 & SET 2) ====================
+      {
+        id: "l1_1", cat: "law", set: 1, diff: "medium", visual: "roundabout_priority",
+        th: {
+          q: "จากภาพวงเวียนที่ไม่มีสัญญาณไฟจราจร รถ B ที่กำลังจะเข้าวงเวียนต้องปฏิบัติอย่างไรต่อรถ A?",
+          choices: [
+            "รถ B ต้องหยุดให้สิทธิ์รถ A ที่อยู่ในวงเวียนทางด้านขวาผ่านไปก่อน",
+            "รถ B สามารถเร่งแทรกเข้าวงเวียนตัดหน้ารถ A ได้ทันที",
+            "รถ A ต้องหยุดกลางวงเวียนเพื่อให้รถ B เข้ามาก่อน",
+            "รถคันใดบีบแตรก่อนมีสิทธิ์ไปก่อน"
+          ],
+          exp: "ตามกฎหมายจราจร รถที่กำลังจะเข้าวงเวียนต้องให้สิทธิ์รถที่ขับอยู่ในวงเวียนทางด้านขวาผ่านไปก่อนเสมอ"
+        },
+        en: {
+          q: "At an uncontrolled roundabout shown in the diagram, how must Car B yield to Car A?",
+          choices: [
+            "Car B must yield to Car A already circulating inside the roundabout on its right",
+            "Car B has priority to enter ahead of Car A",
+            "Car A must stop inside the roundabout to let Car B enter",
+            "Whichever vehicle sounds its horn first has right-of-way"
+          ],
+          exp: "Vehicles entering a roundabout must always yield to traffic already circulating inside on their right."
+        },
+        ans: 0
       },
       {
-        cat: "การขับขี่อย่างปลอดภัย",
-        q: "ข้อใดไม่ควรปฏิบัติ เมื่อมีรถคันหลังกำลังแซงรถของเรา?",
-        choices: [
-          "ขับอยู่ในช่องจราจรของตัวเอง",
-          "รักษาความเร็วให้คงที่",
-          "ชะลอความเร็วลงเล็กน้อยหากจำเป็น",
-          "เร่งความเร็วแข่งเพื่อไม่ให้แซง"
-        ],
-        ans: 3,
-        exp: "การเร่งความเร็วขณะมีรถกำลังแซงอาจทำให้รถที่แซงไม่สามารถกลับเข้าเลนได้ทันและเกิดการชนประสานงา"
+        id: "l1_2", cat: "law", set: 1, diff: "easy", visual: null,
+        th: {
+          q: "การขับรถผ่านทางร่วมทางแยกที่มีสัญญาณจราจรไฟกระพริบสีเหลือง ผู้ขับขี่ต้องปฏิบัติอย่างไร?",
+          choices: [
+            "ลดความเร็วของรถลงและผ่านทางเดินรถนั้นไปด้วยความระมัดระวัง",
+            "หยุดรถหลังเส้นให้รถหยุดจนกว่าไฟจะดับ",
+            "เร่งความเร็วให้พ้นแยกโดยเร็ว",
+            "จอดรถชิดขอบทางซ้าย"
+          ],
+          exp: "ไฟกระพริบสีเหลืองอำพันหมายถึงให้ลดความเร็วและผ่านทางร่วมทางแยกไปด้วยความระมัดระวัง"
+        },
+        en: {
+          q: "How should a driver proceed through an intersection with a flashing yellow traffic light?",
+          choices: [
+            "Reduce speed and proceed through the intersection with caution",
+            "Come to a complete stop until the flashing stops",
+            "Accelerate quickly to clear the junction",
+            "Pull over to the left curb"
+          ],
+          exp: "A flashing amber/yellow signal warns drivers to slow down and proceed with caution."
+        },
+        ans: 0
       },
       {
-        cat: "การขับขี่อย่างปลอดภัย",
-        q: "การขับรถผ่านทางร่วมทางแยก ไม่ควรเปิดสัญญาณไฟชนิดใด?",
-        choices: ["ไฟฉุกเฉิน", "ไฟหน้า", "ไฟหรี่", "ไฟต่ำ"],
-        ans: 0,
-        exp: "การเปิดไฟฉุกเฉินผ่านทางแยกทำให้รถด้านข้างเห็นไฟเลี้ยวเพียงข้างเดียวและเข้าใจผิดว่าเราจะเลี้ยว"
+        id: "l1_3", cat: "law", set: 1, diff: "medium", visual: null,
+        th: {
+          q: "ผู้ขับขี่ต้องเปิดไฟหน้าหรือไฟท้ายรถให้รถคันอื่นเห็นได้ในระยะไม่น้อยกว่าเท่าใดเมื่อแสงสว่างไม่พอ?",
+          choices: ["150 เมตร", "100 เมตร", "60 เมตร", "120 เมตร"],
+          exp: "กฎหมายกำหนดให้เปิดไฟหน้าและไฟท้ายให้รถคันอื่นมองเห็นได้ในระยะไม่น้อยกว่า 150 เมตร"
+        },
+        en: {
+          q: "In low-light conditions, headlights and taillights must be visible from at least what distance?",
+          choices: ["150 meters", "100 meters", "60 meters", "120 meters"],
+          exp: "Traffic law requires vehicle lights to be visible from a distance of at least 150 meters."
+        },
+        ans: 0
       },
       {
-        cat: "การบำรุงรักษายานยนต์",
-        q: "หากหน้าปัดรถยนต์ปรากฏรูปกาน้ำมันเครื่องสีแดงขณะขับขี่ ควรทำอย่างไร?",
-        choices: [
-          "ขับต่อไปจนกว่าจะถึงศูนย์บริการ",
-          "รีบจอดรถข้างทางในที่ปลอดภัยและดับเครื่องยนต์ทันที",
-          "เร่งเครื่องยนต์เพื่อเพิ่มแรงดันน้ำมัน",
-          "เติมน้ำกลั่นลงในหม้อน้ำทันที"
-        ],
-        ans: 1,
-        exp: "ไฟเตือนแรงดันน้ำมันเครื่องสีแดงบ่งบอกว่าน้ำมันเครื่องขาดหรือระบบหล่อลื่นขัดข้อง ต้องจอดดับเครื่องทันทีเพื่อป้องกันเครื่องยนต์พัง"
+        id: "l1_4", cat: "law", set: 1, diff: "hard", visual: null,
+        th: {
+          q: "ห้ามมิให้ผู้ขับขี่จอดรถในระยะกี่เมตรจากทางร่วมทางแยก?",
+          choices: ["5 เมตร", "10 เมตร", "15 เมตร", "20 เมตร"],
+          exp: "ห้ามจอดรถในทางร่วมทางแยก หรือในระยะ 10 เมตรจากทางร่วมทางแยก"
+        },
+        en: {
+          q: "Parking is prohibited within how many meters of an intersection?",
+          choices: ["5 meters", "10 meters", "15 meters", "20 meters"],
+          exp: "Drivers must not park inside an intersection or within 10 meters of it."
+        },
+        ans: 1
       },
       {
-        cat: "การบำรุงรักษายานยนต์",
-        q: "การตรวจเช็กลมยางรถยนต์ที่ถูกต้อง ควรทำในช่วงเวลาใด?",
-        choices: [
-          "หลังขับรถทางไกลด้วยความเร็วสูงทันที",
-          "ขณะยางยังเย็นอยู่ (ก่อนออกเดินทางหรือวิ่งมาไม่เกิน 2-3 กม.)",
-          "ช่วงเที่ยงวันที่อากาศร้อนจัด",
-          "เฉพาะตอนที่ยางแบนจนมองเห็นด้วยตาเปล่า"
-        ],
-        ans: 1,
-        exp: "ควรวัดลมยางขณะยางเย็น เพราะความร้อนจากการวิ่งจะทำให้อากาศขยายตัวและได้ค่าแรงดันที่สูงเกินจริง"
+        id: "l2_1", cat: "law", set: 2, diff: "hard", visual: null,
+        th: {
+          q: "ห้ามขับรถแซงขึ้นหน้ารถคันอื่นภายในระยะกี่เมตรก่อนถึงทางข้าม ทางร่วมทางแยก หรือวงเวียน?",
+          choices: ["15 เมตร", "30 เมตร", "50 เมตร", "100 เมตร"],
+          exp: "ห้ามแซงภายในระยะ 30 เมตรก่อนถึงทางข้าม ทางร่วมทางแยก วงเวียน หรือทางรถไฟ"
+        },
+        en: {
+          q: "Overtaking is prohibited within how many meters before a pedestrian crossing, intersection, or roundabout?",
+          choices: ["15 meters", "30 meters", "50 meters", "100 meters"],
+          exp: "Overtaking is forbidden within 30 meters prior to crosswalks, intersections, roundabouts, or railway crossings."
+        },
+        ans: 1
       },
       {
-        cat: "การบำรุงรักษายานยนต์",
-        q: "ความลึกของดอกยางรถยนต์ตามมาตรฐานความปลอดภัย ไม่ควรต่ำกว่าเท่าใด?",
-        choices: ["0.5 มิลลิเมตร", "1.6 มิลลิเมตร", "5.0 มิลลิเมตร", "10 มิลลิเมตร"],
-        ans: 1,
-        exp: "ความลึกดอกยางขั้นต่ำตามกฎหมายและความปลอดภัยคือ 1.6 มิลลิเมตร (สังเกตจากสะพานยางในร่องดอกยาง)"
+        id: "l2_2", cat: "law", set: 2, diff: "hard", visual: null,
+        th: {
+          q: "ผู้ถือใบอนุญาตขับขี่ชั่วคราว (2 ปี) หรือผู้ขับขี่อายุต่ำกว่า 20 ปี กฎหมายถือว่าเมาสุราเมื่อมีแอลกอฮอล์ในเลือดเกินเท่าใด?",
+          choices: ["เกิน 20 มิลลิกรัมเปอร์เซ็นต์", "เกิน 50 มิลลิกรัมเปอร์เซ็นต์", "เกิน 80 มิลลิกรัมเปอร์เซ็นต์", "เกิน 100 มิลลิกรัมเปอร์เซ็นต์"],
+          exp: "ผู้ถือใบขับขี่ชั่วคราวหรืออายุต่ำกว่า 20 ปี มีเกณฑ์แอลกอฮอล์ในเลือดไม่เกิน 20 มิลลิกรัมเปอร์เซ็นต์ (บุคคลทั่วไปไม่เกิน 50 มก.%)"
+        },
+        en: {
+          q: "For drivers under 20 years old or holding a temporary (2-year) license, what is the legal blood alcohol limit?",
+          choices: ["20 mg%", "50 mg%", "80 mg%", "100 mg%"],
+          exp: "Novice/temporary license holders and drivers under 20 are subject to a stricter 20 mg% BAC limit (vs. 50 mg% for standard licenses)."
+        },
+        ans: 0
+      },
+      {
+        id: "l2_3", cat: "law", set: 2, diff: "medium", visual: null,
+        th: {
+          q: "ผู้ขับขี่ที่ต้องการเลี้ยวรถหรือเปลี่ยนช่องทางเดินรถ ต้องให้สัญญาณไฟล่วงหน้าในระยะไม่น้อยกว่ากี่เมตร?",
+          choices: ["15 เมตร", "30 เมตร", "50 เมตร", "80 เมตร"],
+          exp: "ต้องให้สัญญาณไฟเลี้ยวล่วงหน้าในระยะไม่น้อยกว่า 30 เมตรเพื่อให้รถคันอื่นเห็นชัดเจน"
+        },
+        en: {
+          q: "How far in advance must a driver activate turn signals before turning or changing lanes?",
+          choices: ["At least 15 meters", "At least 30 meters", "At least 50 meters", "At least 80 meters"],
+          exp: "Drivers must signal at least 30 meters before turning or changing lanes."
+        },
+        ans: 1
+      },
+      {
+        id: "l2_4", cat: "law", set: 2, diff: "hard", visual: null,
+        th: {
+          q: "การจอดรถชิดขอบทางด้านซ้ายในทางเดินรถ ต้องให้ด้านซ้ายของรถขนานชิดขอบทางห่างไม่เกินกี่เซนติเมตร?",
+          choices: ["15 เซนติเมตร", "25 เซนติเมตร", "40 เซนติเมตร", "50 เซนติเมตร"],
+          exp: "ต้องจอดรถทางด้านซ้ายและให้ด้านซ้ายของรถขนานชิดขอบทางในระยะห่างไม่เกิน 25 เซนติเมตร"
+        },
+        en: {
+          q: "When parallel parking along the left curb, the vehicle must be within how many centimeters of the curb?",
+          choices: ["15 cm", "25 cm", "40 cm", "50 cm"],
+          exp: "Vehicles must be parked parallel to and within 25 cm of the left curb."
+        },
+        ans: 1
+      },
+
+      // ==================== CATEGORY 3: SAFE DRIVING (SET 1 & SET 2) ====================
+      {
+        id: "sf1_1", cat: "safety", set: 1, diff: "easy", visual: null,
+        th: {
+          q: "เมื่อเตรียมขับรถแซงรถคันหน้า ควรปฏิบัติเช่นไรเป็นอันดับแรก?",
+          choices: [
+            "มองกระจกหลังและกระจกข้างเพื่อเช็กความปลอดภัย",
+            "ให้สัญญาณไฟเลี้ยวก่อนโดยไม่ต้องมองกระจก",
+            "เปิดไฟฉุกเฉินแล้วเร่งเครื่องแซงทันที",
+            "บีบแตรไล่รถคันหน้าให้หลบซ้าย"
+          ],
+          exp: "ต้องมองกระจกหลังและกระจกข้างก่อนเพื่อให้แน่ใจว่าไม่มีรถกำลังแซงเราขึ้นมา แล้วจึงให้สัญญาณไฟเลี้ยว"
+        },
+        en: {
+          q: "What is the very first step before overtaking a vehicle ahead?",
+          choices: [
+            "Check rearview and side mirrors for traffic behind",
+            "Turn on the indicator immediately without checking mirrors",
+            "Turn on hazard lights and accelerate",
+            "Honk repeatedly to force the front car aside"
+          ],
+          exp: "Always check mirrors and blind spots first to ensure no vehicle is already overtaking you before signaling."
+        },
+        ans: 0
+      },
+      {
+        id: "sf1_2", cat: "safety", set: 1, diff: "medium", visual: null,
+        th: {
+          q: "หลักการเว้นระยะห่างจากรถคันหน้าอย่างปลอดภัยในสภาพถนนปกติ เรียกว่ากฎกี่วินาที?",
+          choices: ["กฎ 1 วินาที", "กฎ 2 วินาที (และเพิ่มเป็น 3-4 วินาทีเมื่อฝนตก)", "กฎ 6 วินาที", "กฎ 10 วินาที"],
+          exp: "กฎ 2 วินาที ช่วยให้มีระยะหยุดรถที่ปลอดภัยหากรถคันหน้าเบรกกะทันหัน"
+        },
+        en: {
+          q: "What is the standard safe following distance rule in normal dry road conditions?",
+          choices: ["1-second rule", "2-second rule (3-4 seconds in rain)", "6-second rule", "10-second rule"],
+          exp: "The 2-second rule provides sufficient reaction and braking distance under normal conditions."
+        },
+        ans: 1
+      },
+      {
+        id: "sf1_3", cat: "safety", set: 1, diff: "hard", visual: null,
+        th: {
+          q: "เมื่อขับรถลงทางลาดชันยาวๆ (เช่น ลงเขา) ควรใช้เทคนิคการขับขี่อย่างไรจึงจะปลอดภัยที่สุด?",
+          choices: [
+            "ใช้เกียร์ต่ำ (L, 2 หรือ S) เพื่อใช้แรงหน่วงเครื่องยนต์ช่วยชะลอความเร็ว สลับกับการแตะเบรกเป็นระยะ",
+            "เข้าเกียร์ว่าง (N) เพื่อประหยัดน้ำมันและเหยียบเบรกค้างไว้ตลอดทาง",
+            "เหยียบเบรกแช่ไว้ตลอดเวลาจนถึงตีนเขา",
+            "ดับเครื่องยนต์แล้วปล่อยให้รถไหลลง"
+          ],
+          exp: "ห้ามเข้าเกียร์ว่างและห้ามเหยียบเบรกแช่ยาวเพราะจะทำให้เบรกไหม้ (Brake Fade) ต้องใช้เกียร์ต่ำช่วยหน่วงความเร็ว"
+        },
+        en: {
+          q: "What is the safest technique when driving down a long, steep hill?",
+          choices: [
+            "Shift to a low gear (L, 2, or S) for engine braking combined with intermittent braking",
+            "Shift to Neutral (N) and ride the brake pedal continuously",
+            "Hold the brake pedal down constantly until the bottom",
+            "Turn off the engine and coast downhill"
+          ],
+          exp: "Using a low gear provides engine braking and prevents brake overheating and failure (brake fade)."
+        },
+        ans: 0
+      },
+      {
+        id: "sf2_1", cat: "safety", set: 2, diff: "hard", visual: null,
+        th: {
+          q: "เมื่อเกิดอาการ 'เหินน้ำ' (Hydroplaning) ขณะขับผ่านแอ่งน้ำด้วยความเร็วสูง ควรแก้ไขเฉพาะหน้าอย่างไร?",
+          choices: [
+            "ยกคันเร่งออก ประคองพวงมาลัยให้ตรง ห้ามเบรกกะทันหันหรือหักพวงมาลัยแรง",
+            "เหยียบเบรกให้เต็มแรงทันที",
+            "ดึงเบรกมือขึ้นสุดทันที",
+            "เร่งเครื่องยนต์เพิ่มเพื่อให้ยางรีดน้ำ"
+          ],
+          exp: "เมื่อล้อลอยตัวบนฟิล์มน้ำ ให้ถอนคันเร่งและประคองพวงมาลัยตรง ห้ามเบรกแรงจนกว่ายางจะกลับมายึดเกาะถนน"
+        },
+        en: {
+          q: "If your vehicle experiences hydroplaning on wet pavement, what should you do?",
+          choices: [
+            "Ease off the accelerator, hold the steering wheel steady, and avoid sudden braking",
+            "Slam on the brakes immediately",
+            "Pull the handbrake firmly",
+            "Accelerate harder to push water away"
+          ],
+          exp: "Easing off the gas without sudden braking or steering allows the tires to regain contact with the road."
+        },
+        ans: 0
+      },
+      {
+        id: "sf2_2", cat: "safety", set: 2, diff: "hard", visual: null,
+        th: {
+          q: "หากยางรถยนต์เกิดระเบิดขณะขับขี่ด้วยความเร็ว ควรปฏิบัติอย่างไรเป็นอันดับแรก?",
+          choices: [
+            "จับพวงมาลัยให้แน่นทั้งสองมือ ประคองรถให้อยู่ในเลน ถอนคันเร่ง และปล่อยให้รถชะลอความเร็วก่อนแตะเบรกเบาๆ",
+            "กระทืบเบรกให้เต็มแรงทันที",
+            "หักพวงมาลัยเข้าข้างทางโดยเร็วที่สุด",
+            "ดึงเบรกมือทันที"
+          ],
+          exp: "การเบรกกะทันหันขณะยางระเบิดจะทำให้รถหมุนหรือพลิกคว่ำ ต้องประคองพวงมาลัยและถอนคันเร่งก่อน"
+        },
+        en: {
+          q: "What is the first action you should take if a tire blows out at highway speed?",
+          choices: [
+            "Grip the steering wheel firmly, keep the car straight, ease off the gas, and brake gently once slowed",
+            "Slam on the brake pedal immediately",
+            "Swivel sharply onto the shoulder",
+            "Pull the emergency handbrake right away"
+          ],
+          exp: "Maintaining steering control and gradually decelerating before gentle braking prevents loss of control."
+        },
+        ans: 0
+      },
+      {
+        id: "sf2_3", cat: "safety", set: 2, diff: "medium", visual: null,
+        th: {
+          q: "เมื่อขับรถลุยน้ำท่วมขังจนพ้นช่วงน้ำท่วมแล้ว ควรปฏิบัติอย่างไรเพื่อให้ระบบเบรกกลับมาทำงานเต็มประสิทธิภาพ?",
+          choices: [
+            "เหยียบเบรกย้ำๆ เบาๆ หลายครั้งขณะรถเคลื่อนที่ช้าๆ เพื่อไล่ความชื้นออกจากผ้าเบรก",
+            "จอดรถดับเครื่องทันที 1 ชั่วโมง",
+            "เร่งความเร็วสูงสุดทันที",
+            "ดึงเบรกมือค้างไว้ขณะขับ"
+          ],
+          exp: "การแตะเบรกย้ำเบาๆ หลายครั้งจะสร้างความร้อนเพื่อไล่ความชื้นออกจากผ้าเบรกและจานเบรก"
+        },
+        en: {
+          q: "After driving through deep water, how should you restore full braking efficiency?",
+          choices: [
+            "Lightly pump/tap the brakes several times while driving slowly to dry the brake pads",
+            "Turn off the engine immediately for an hour",
+            "Accelerate to maximum speed",
+            "Drive with the handbrake engaged"
+          ],
+          exp: "Gently applying the brakes generates friction heat that evaporates water from wet brake pads and rotors."
+        },
+        ans: 0
+      },
+
+      // ==================== CATEGORY 4: MAINTENANCE (SET 1 & SET 2) ====================
+      {
+        id: "m1_1", cat: "maintenance", set: 1, diff: "easy", visual: "dash_oil_pressure",
+        th: {
+          q: "หากหน้าปัดรถยนต์ปรากฏไฟเตือนสีแดงดังภาพขณะขับขี่ ควรปฏิบัติอย่างไร?",
+          choices: [
+            "รีบจอดรถข้างทางในที่ปลอดภัยและดับเครื่องยนต์ทันที",
+            "ขับต่อไปจนกว่าจะถึงศูนย์บริการ",
+            "เติมน้ำกลั่นลงในหม้อน้ำทันที",
+            "เปิดไฟฉุกเฉินแล้วขับด้วยความเร็วสูง"
+          ],
+          exp: "สัญลักษณ์รูปกาน้ำมันเครื่องสีแดงเตือนว่าแรงดันน้ำมันเครื่องต่ำหรือระบบหล่อลื่นขัดข้อง ต้องจอดดับเครื่องทันทีเพื่อป้องกันเครื่องยนต์พัง"
+        },
+        en: {
+          q: "If this red warning symbol illuminates on your dashboard while driving, what must you do?",
+          choices: [
+            "Pull over safely and turn off the engine immediately",
+            "Continue driving normally to the nearest service center",
+            "Add distilled water to the radiator right away",
+            "Turn on hazard lights and speed up"
+          ],
+          exp: "The red oil can symbol indicates low oil pressure. Shut off the engine immediately to prevent severe engine damage."
+        },
+        ans: 0
+      },
+      {
+        id: "m1_2", cat: "maintenance", set: 1, diff: "medium", visual: "dash_brake_warning",
+        th: {
+          q: "ไฟเตือนสีแดงดังภาพโชว์ขึ้นบนหน้าปัดขณะขับรถ (โดยที่ปลดเบรกมือลงสุดแล้ว) แสดงถึงความผิดปกติใด?",
+          choices: [
+            "ระดับน้ำมันเบรกต่ำกว่าเกณฑ์ หรือระบบเบรกมีปัญหา",
+            "น้ำมันเชื้อเพลิงใกล้หมด",
+            "ประตูรถปิดไม่สนิท",
+            "ระบบปรับอากาศทำงานหนัก"
+          ],
+          exp: "หากปลดเบรกมือลงแล้วไฟเตือนระบบเบรกสีแดงยังติดอยู่ แสดงว่าระดับน้ำมันเบรกต่ำหรือระบบเบรกขัดข้อง ต้องรีบตรวจสอบทันที"
+        },
+        en: {
+          q: "If this red warning light stays on while driving with the handbrake fully released, what does it indicate?",
+          choices: [
+            "Low brake fluid level or a fault in the braking system",
+            "Low fuel level",
+            "Door ajar warning",
+            "Air conditioning overload"
+          ],
+          exp: "A persistent red brake warning light with the parking brake off indicates low brake fluid or brake system failure."
+        },
+        ans: 0
+      },
+      {
+        id: "m1_3", cat: "maintenance", set: 1, diff: "medium", visual: null,
+        th: {
+          q: "การตรวจเช็กลมยางรถยนต์ที่ถูกต้อง ควรทำในช่วงเวลาใด?",
+          choices: [
+            "ขณะยางยังเย็นอยู่ (ก่อนออกเดินทางหรือวิ่งมาไม่เกิน 2-3 กม.)",
+            "หลังขับรถทางไกลด้วยความเร็วสูงทันที",
+            "ช่วงเที่ยงวันที่อากาศร้อนจัด",
+            "เฉพาะตอนที่ยางแบนจนมองเห็นด้วยตาเปล่า"
+          ],
+          exp: "ควรวัดลมยางขณะยางเย็น เพราะความร้อนจากการวิ่งทำให้อากาศขยายตัวและได้ค่าแรงดันสูงเกินจริง"
+        },
+        en: {
+          q: "When is the proper time to check tire air pressure?",
+          choices: [
+            "When tires are cold (before driving or within 2-3 km of starting)",
+            "Immediately after high-speed highway driving",
+            "During the hottest part of the afternoon",
+            "Only when a tire looks visibly flat"
+          ],
+          exp: "Tire pressure should always be measured when tires are cold for an accurate reading."
+        },
+        ans: 0
+      },
+      {
+        id: "m2_1", cat: "maintenance", set: 2, diff: "hard", visual: null,
+        th: {
+          q: "ความลึกของดอกยางรถยนต์ตามมาตรฐานความปลอดภัย ไม่ควรต่ำกว่าเท่าใด?",
+          choices: ["0.5 มิลลิเมตร", "1.6 มิลลิเมตร", "5.0 มิลลิเมตร", "10 มิลลิเมตร"],
+          exp: "ความลึกดอกยางขั้นต่ำตามกฎหมายและความปลอดภัยคือ 1.6 มิลลิเมตร"
+        },
+        en: {
+          q: "What is the minimum legal and safe tire tread depth?",
+          choices: ["0.5 mm", "1.6 mm", "5.0 mm", "10.0 mm"],
+          exp: "The minimum safe tire tread depth is 1.6 millimeters."
+        },
+        ans: 1
+      },
+      {
+        id: "m2_2", cat: "maintenance", set: 2, diff: "hard", visual: null,
+        th: {
+          q: "หากเข็มวัดอุณหภูมิเครื่องยนต์พุ่งขึ้นสูงถึงขีดแดง (Overheat) ข้อใดห้ามทำโดยเด็ดขาด?",
+          choices: [
+            "เปิดฝาหม้อน้ำทันทีในขณะที่เครื่องยนต์ยังร้อนจัด",
+            "ปิดแอร์และนำรถจอดชิดขอบทางในที่ปลอดภัย",
+            "เปิดฝากระโปรงรถเพื่อช่วยระบายความร้อน",
+            "รอให้เครื่องยนต์เย็นลงก่อนตรวจสอบระดับน้ำ"
+          ],
+          exp: "ห้ามเปิดฝาหม้อน้ำขณะเครื่องร้อนจัด เพราะแรงดันไอน้ำจะพุ่งออกมาลวกได้รับบาดเจ็บรุนแรง"
+        },
+        en: {
+          q: "If your engine temperature gauge reaches the red zone (overheating), what must you NEVER do?",
+          choices: [
+            "Open the radiator cap immediately while the engine is still hot",
+            "Turn off the A/C and pull over safely",
+            "Open the hood to let heat escape",
+            "Wait for the engine to cool down before checking coolant"
+          ],
+          exp: "Never open a hot radiator cap, as pressurized boiling coolant can spray out and cause severe burns."
+        },
+        ans: 0
+      },
+      {
+        id: "m2_3", cat: "maintenance", set: 2, diff: "hard", visual: null,
+        th: {
+          q: "ข้อใดคือวิธีใช้ระบบเบรก ABS อย่างถูกต้องเมื่อต้องเบรกฉุกเฉิน?",
+          choices: [
+            "เหยียบแป้นเบรกค้างไว้ให้แน่นแม้รู้สึกแป้นเบรกสั่นสะท้าน อย่าถอนเท้าออก",
+            "ถอนเท้าและย้ำเบรกถี่ๆ เหมือนเบรกธรรมดา",
+            "ดึงเบรกมือช่วยพร้อมกับถอนเท้าจากเบรก",
+            "เปลี่ยนเกียร์ไปที่ตำแหน่ง P ทันที"
+          ],
+          exp: "อาการแป้นเบรกสั่นคือการทำงานปกติของระบบ ABS ที่ป้องกันล้อล็อก ให้เหยียบเบรกค้างไว้แน่นๆ และบังคับพวงมาลัยหลบสิ่งกีดขวาง"
+        },
+        en: {
+          q: "How should you operate ABS brakes during an emergency stop?",
+          choices: [
+            "Press and hold the brake pedal firmly even if it vibrates; do not pump it",
+            "Rapidly pump the brake pedal on and off",
+            "Release the foot brake and pull the handbrake",
+            "Shift directly into Park (P)"
+          ],
+          exp: "Pedal pulsation is normal ABS operation. Maintain firm, continuous pressure while steering around obstacles."
+        },
+        ans: 0
       }
     ];
+
+    // ==================== LANGUAGE & DROPDOWN SETUP ====================
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById("lang-th").classList.toggle("active", lang === "th");
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      populateDropdowns();
+      if (document.getElementById("view-quiz").classList.contains("active")) {
+        renderQuestion();
+      }
+      if (document.getElementById("view-result").classList.contains("active")) {
+        renderResultReviewList();
+      }
+      if (document.getElementById("view-history").classList.contains("active")) {
+        renderHistory();
+        if (selectedHistoryId) openHistoryDetail(selectedHistoryId);
+      }
+      if (cbInitialized) {
+        renderPlate();
+      }
+    }
+
+    function populateDropdowns() {
+      const dict = I18N[currentLang];
+      const catSel = document.getElementById("sel-category");
+      const prevCat = catSel.value || "all";
+
+      catSel.innerHTML = `<option value="all">${dict.all_cats}</option>` +
+        CATEGORIES.map(c => `<option value="${c.id}">${c[currentLang]}</option>`).join("");
+      catSel.value = prevCat;
+
+      const diffSel = document.getElementById("sel-diff");
+      const prevDiff = diffSel.value || "all";
+      diffSel.innerHTML = `
+        <option value="all">${dict.diff_all}</option>
+        <option value="easy">${dict.diff_easy}</option>
+        <option value="medium">${dict.diff_medium}</option>
+        <option value="hard">${dict.diff_hard}</option>
+      `;
+      diffSel.value = prevDiff;
+
+      const typeSel = document.getElementById("sel-filter-type");
+      const prevType = typeSel.value || "all";
+      typeSel.innerHTML = `
+        <option value="all">${dict.type_all}</option>
+        <option value="visual">${dict.type_visual}</option>
+        <option value="text">${dict.type_text}</option>
+      `;
+      typeSel.value = prevType;
+
+      updateSetDropdown();
+    }
+
+    function updateSetDropdown() {
+      const dict = I18N[currentLang];
+      const catVal = document.getElementById("sel-category").value;
+      const setSel = document.getElementById("sel-set");
+      const prevSet = setSel.value || "all";
+
+      const relevant = catVal === "all"
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(q => q.cat === catVal);
+
+      const uniqueSets = [...new Set(relevant.map(q => q.set))].sort((a, b) => a - b);
+
+      setSel.innerHTML = `<option value="all">${dict.all_sets}</option>` +
+        uniqueSets.map(s => `<option value="${s}">${dict.set_prefix} ${s}</option>`).join("");
+
+      if ([...setSel.options].some(o => o.value === prevSet)) {
+        setSel.value = prevSet;
+      }
+    }
 
     // ==================== NAVIGATION ====================
     function switchView(viewName) {
@@ -631,17 +1697,23 @@
       });
 
       if (viewName !== "quiz") stopTimer();
-      if (viewName === "colorblind") initColorBlindTest();
-      if (viewName === "history") renderHistory();
+      if (viewName === "colorblind" && !cbInitialized) {
+        resetColorBlindTest();
+      }
+      if (viewName === "history") {
+        closeHistoryDetail();
+        renderHistory();
+      }
     }
 
-    // ==================== QUIZ ENGINE ====================
+    // ==================== QUIZ ENGINE (WITH PER-QUESTION CHOICE SHUFFLE) ====================
     let activeQuestions = [];
     let qIndex = 0;
     let userAnswers = [];
     let examMode = false;
     let timerInterval = null;
     let secondsLeft = 3600;
+    let currentReviewFilter = "all";
 
     function shuffle(arr) {
       const copy = [...arr];
@@ -653,15 +1725,43 @@
     }
 
     function startQuiz() {
+      const dict = I18N[currentLang];
       const cat = document.getElementById("sel-category").value;
-      const count = parseInt(document.getElementById("sel-count").value, 10);
+      const setNum = document.getElementById("sel-set").value;
+      const diff = document.getElementById("sel-diff").value;
+      const qType = document.getElementById("sel-filter-type").value;
+      const doShuffle = document.getElementById("chk-shuffle").checked;
       examMode = document.getElementById("chk-exam-mode").checked;
 
-      let pool = cat === "all"
-        ? QUESTION_BANK
-        : QUESTION_BANK.filter(item => item.cat === cat);
+      let pool = QUESTION_BANK.filter(item => {
+        const matchCat = cat === "all" || item.cat === cat;
+        const matchSet = setNum === "all" || String(item.set) === setNum;
+        const matchDiff = diff === "all" || item.diff === diff;
+        const matchType =
+          qType === "all" ||
+          (qType === "visual" && item.visual !== null) ||
+          (qType === "text" && item.visual === null);
+        return matchCat && matchSet && matchDiff && matchType;
+      });
 
-      activeQuestions = shuffle(pool).slice(0, Math.min(count, pool.length));
+      if (pool.length === 0) {
+        alert(dict.alert_empty);
+        return;
+      }
+
+      if (doShuffle) {
+        pool = shuffle(pool);
+      }
+
+      activeQuestions = pool.map(item => {
+        const order = doShuffle ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3];
+        return {
+          ...item,
+          choiceOrder: order,
+          correctMappedIdx: order.indexOf(item.ans)
+        };
+      });
+
       qIndex = 0;
       userAnswers = new Array(activeQuestions.length).fill(null);
 
@@ -702,67 +1802,115 @@
     function updateTimerText() {
       const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
       const s = String(secondsLeft % 60).padStart(2, "0");
-      document.getElementById("quiz-timer").textContent = `เหลือเวลา ${m}:${s}`;
+      document.getElementById("quiz-timer").textContent = `${m}:${s}`;
     }
 
     function renderQuestion() {
+      const dict = I18N[currentLang];
       const item = activeQuestions[qIndex];
+      const content = item[currentLang];
       const total = activeQuestions.length;
 
-      document.getElementById("quiz-cat-badge").textContent = item.cat;
-      document.getElementById("quiz-step-badge").textContent = `ข้อที่ ${qIndex + 1} / ${total}`;
+      const catObj = CATEGORIES.find(c => c.id === item.cat);
+      document.getElementById("quiz-cat-badge").textContent = catObj ? catObj[currentLang] : item.cat;
+      document.getElementById("quiz-set-badge").textContent = `${dict.set_prefix} ${item.set}`;
+
+      const diffBadge = document.getElementById("quiz-diff-badge");
+      diffBadge.className = "badge";
+      if (item.diff === "easy") { diffBadge.textContent = dict.diff_easy; diffBadge.classList.add("badge-easy"); }
+      else if (item.diff === "medium") { diffBadge.textContent = dict.diff_medium; diffBadge.classList.add("badge-med"); }
+      else { diffBadge.textContent = dict.diff_hard; diffBadge.classList.add("badge-hard"); }
+
+      document.getElementById("quiz-step-badge").textContent = `${qIndex + 1} / ${total}`;
       document.getElementById("quiz-progress").style.width = `${((qIndex + 1) / total) * 100}%`;
-      document.getElementById("quiz-question").textContent = `${qIndex + 1}. ${item.q}`;
+      document.getElementById("quiz-question").textContent = `${qIndex + 1}. ${content.q}`;
+
+      const visEl = document.getElementById("quiz-visual");
+      if (item.visual && VISUALS[item.visual]) {
+        visEl.innerHTML = VISUALS[item.visual];
+        visEl.style.display = "flex";
+      } else {
+        visEl.innerHTML = "";
+        visEl.style.display = "none";
+      }
 
       const explainEl = document.getElementById("quiz-explain");
-      explainEl.classList.remove("show");
-      explainEl.textContent = "คำอธิบาย: " + item.exp;
+      explainEl.textContent = `${dict.explain_lbl} ${content.exp}`;
 
       const choicesEl = document.getElementById("quiz-choices");
       choicesEl.innerHTML = "";
-      const prefixes = ["ก.", "ข.", "ค.", "ง."];
+      const savedAns = userAnswers[qIndex];
 
-      item.choices.forEach((text, i) => {
+      item.choiceOrder.forEach((origIdx, mappedIdx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "choice";
-        btn.textContent = `${prefixes[i]} ${text}`;
-        btn.onclick = () => handleAnswer(i);
+        btn.textContent = `${dict.prefixes[mappedIdx]} ${content.choices[origIdx]}`;
+
+        if (savedAns !== null) {
+          if (examMode) {
+            if (mappedIdx === savedAns) {
+              btn.style.borderColor = "var(--blue)";
+              btn.style.background = "var(--blue-soft)";
+            }
+          } else {
+            btn.disabled = true;
+            if (mappedIdx === item.correctMappedIdx) btn.classList.add("correct");
+            else if (mappedIdx === savedAns) btn.classList.add("wrong");
+          }
+        }
+
+        btn.onclick = () => handleAnswer(mappedIdx);
         choicesEl.appendChild(btn);
       });
 
+      if (!examMode && savedAns !== null) {
+        explainEl.classList.add("show");
+      } else {
+        explainEl.classList.remove("show");
+      }
+
+      document.getElementById("btn-prev-q").disabled = qIndex === 0;
       document.getElementById("btn-next-q").textContent =
-        qIndex === total - 1 ? "ส่งข้อสอบและดูผล" : "ข้อถัดไป →";
+        qIndex === total - 1 ? dict.btn_submit : dict.btn_next;
     }
 
-    function handleAnswer(selectedIdx) {
+    function handleAnswer(mappedIdx) {
       const item = activeQuestions[qIndex];
       const btns = document.querySelectorAll("#quiz-choices .choice");
 
       if (examMode) {
-        userAnswers[qIndex] = selectedIdx;
+        userAnswers[qIndex] = mappedIdx;
         btns.forEach((b, i) => {
-          b.style.borderColor = i === selectedIdx ? "var(--blue)" : "var(--border)";
-          b.style.background = i === selectedIdx ? "var(--blue-soft)" : "#fff";
+          b.style.borderColor = i === mappedIdx ? "var(--blue)" : "var(--border)";
+          b.style.background = i === mappedIdx ? "var(--blue-soft)" : "#fff";
         });
         return;
       }
 
       if (userAnswers[qIndex] !== null) return;
-      userAnswers[qIndex] = selectedIdx;
+      userAnswers[qIndex] = mappedIdx;
 
       btns.forEach((b, i) => {
         b.disabled = true;
-        if (i === item.ans) b.classList.add("correct");
-        else if (i === selectedIdx) b.classList.add("wrong");
+        if (i === item.correctMappedIdx) b.classList.add("correct");
+        else if (i === mappedIdx) b.classList.add("wrong");
       });
 
       document.getElementById("quiz-explain").classList.add("show");
     }
 
+    function prevQuestion() {
+      if (qIndex > 0) {
+        qIndex--;
+        renderQuestion();
+      }
+    }
+
     function nextQuestion() {
+      const dict = I18N[currentLang];
       if (userAnswers[qIndex] === null) {
-        alert("กรุณาเลือกคำตอบก่อนไปข้อถัดไป");
+        alert(dict.alert_choose);
         return;
       }
       if (qIndex < activeQuestions.length - 1) {
@@ -774,50 +1922,95 @@
     }
 
     function finishQuiz() {
+      const dict = I18N[currentLang];
       stopTimer();
       let correctCount = 0;
-      activeQuestions.forEach((q, idx) => {
-        if (userAnswers[idx] === q.ans) correctCount++;
+      const attemptItems = activeQuestions.map((q, idx) => {
+        const uMapped = userAnswers[idx];
+        const isOk = uMapped === q.correctMappedIdx;
+        if (isOk) correctCount++;
+        const selectedOrigIdx = uMapped !== null ? q.choiceOrder[uMapped] : null;
+        return {
+          qId: q.id,
+          selectedOrigIdx,
+          isCorrect: isOk
+        };
       });
 
       const total = activeQuestions.length;
       const pct = Math.round((correctCount / total) * 100);
       const passed = pct >= 90;
 
-      // Save to LocalStorage
       const catLabel = document.getElementById("sel-category").selectedOptions[0].text;
+      const setLabel = document.getElementById("sel-set").selectedOptions[0].text;
       saveHistory({
-        date: new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }),
-        category: catLabel,
+        id: "rec_" + Date.now(),
+        kind: "exam",
+        date: new Date().toLocaleString(currentLang === "th" ? "th-TH" : "en-US", { dateStyle: "medium", timeStyle: "short" }),
+        category: `${catLabel} — ${setLabel}`,
         score: `${correctCount}/${total}`,
         pct,
-        passed
+        passed,
+        items: attemptItems
       });
 
-      // Render Result
       switchView("result");
       document.getElementById("res-score").textContent = `${correctCount} / ${total}`;
       document.getElementById("res-pct").textContent = `${pct}%`;
       const statusEl = document.getElementById("res-status");
-      statusEl.textContent = passed ? "ผ่านเกณฑ์" : "ไม่ผ่าน";
+      statusEl.textContent = passed ? dict.pass_label : dict.fail_label;
       statusEl.style.color = passed ? "var(--green)" : "var(--red)";
 
+      currentReviewFilter = "all";
+      document.getElementById("res-filter-all").classList.add("active");
+      document.getElementById("res-filter-wrong").classList.remove("active");
+      renderResultReviewList();
+    }
+
+    function setReviewFilter(mode) {
+      currentReviewFilter = mode;
+      document.getElementById("res-filter-all").classList.toggle("active", mode === "all");
+      document.getElementById("res-filter-wrong").classList.toggle("active", mode === "wrong");
+      renderResultReviewList();
+    }
+
+    function renderResultReviewList() {
+      const dict = I18N[currentLang];
       const reviewEl = document.getElementById("review-list");
       reviewEl.innerHTML = "";
-      activeQuestions.forEach((q, idx) => {
-        const uAns = userAnswers[idx];
-        const isOk = uAns === q.ans;
+
+      const rows = activeQuestions.map((q, idx) => {
+        const uMapped = userAnswers[idx];
+        const isOk = uMapped === q.correctMappedIdx;
+        const selectedOrigIdx = uMapped !== null ? q.choiceOrder[uMapped] : null;
+        return { q, idx, isOk, selectedOrigIdx };
+      }).filter(r => currentReviewFilter === "all" || !r.isOk);
+
+      if (rows.length === 0) {
+        reviewEl.innerHTML = `<p style="color:var(--green);font-weight:600;padding:1rem 0;">${dict.no_wrong_items}</p>`;
+        return;
+      }
+
+      rows.forEach(({ q, idx, isOk, selectedOrigIdx }) => {
+        const content = q[currentLang];
+        const userChoiceText = selectedOrigIdx !== null ? content.choices[selectedOrigIdx] : dict.unanswered;
+        const rightChoiceText = content.choices[q.ans];
+        const visualHtml = (q.visual && VISUALS[q.visual])
+          ? `<div class="review-visual">${VISUALS[q.visual]}</div>`
+          : "";
+
         const div = document.createElement("div");
         div.className = "review-item";
         div.innerHTML = `
           <div style="font-weight:700;margin-bottom:0.35rem;">
-            ${idx + 1}. ${q.q}
-            <span class="${isOk ? "tag-pass" : "tag-fail"}">[${isOk ? "ถูก" : "ผิด"}]</span>
+            ${idx + 1}. ${content.q}
+            <span class="${isOk ? "tag-pass" : "tag-fail"}">[${isOk ? dict.correct_tag : dict.wrong_tag}]</span>
           </div>
+          ${visualHtml}
           <div style="font-size:0.9rem;color:var(--muted);">
-            คำตอบของคุณ: <strong>${uAns !== null ? q.choices[uAns] : "ไม่ได้ตอบ"}</strong><br/>
-            คำตอบที่ถูกต้อง: <strong style="color:var(--green);">${q.choices[q.ans]}</strong><br/>
-            <span style="display:inline-block;margin-top:0.25rem;color:#334155;">💡 ${q.exp}</span>
+            ${dict.your_ans} <strong style="color:${isOk ? "var(--green)" : "var(--red)"};">${userChoiceText}</strong><br/>
+            ${dict.right_ans} <strong style="color:var(--green);">${rightChoiceText}</strong><br/>
+            <span style="display:inline-block;margin-top:0.25rem;color:#334155;">${dict.explain_lbl} ${content.exp}</span>
           </div>
         `;
         reviewEl.appendChild(div);
@@ -825,40 +2018,158 @@
     }
 
     // ==================== ISHIHARA COLOR BLINDNESS TEST ====================
-    const CB_PLATES = [
-      { num: "12", fg: ["#e11d48", "#fb7185", "#f43f5e"], bg: ["#16a34a", "#4ade80", "#22c55e"], choices: ["12", "17", "42", "21", "ไม่เห็นตัวเลข", "72"] },
-      { num: "8",  fg: ["#16a34a", "#22c55e", "#4ade80"], bg: ["#ea580c", "#f97316", "#fb923c"], choices: ["3", "8", "6", "9", "ไม่เห็นตัวเลข", "5"] },
-      { num: "29", fg: ["#dc2626", "#ef4444", "#f87171"], bg: ["#65a30d", "#84cc16", "#a3e635"], choices: ["70", "29", "20", "79", "ไม่เห็นตัวเลข", "26"] },
-      { num: "5",  fg: ["#15803d", "#16a34a", "#22c55e"], bg: ["#d97706", "#f59e0b", "#fbbf24"], choices: ["2", "5", "6", "8", "ไม่เห็นตัวเลข", "3"] },
-      { num: "74", fg: ["#059669", "#10b981", "#34d399"], bg: ["#e11d48", "#f43f5e", "#fb7185"], choices: ["21", "71", "74", "14", "ไม่เห็นตัวเลข", "47"] }
+    const CB_PLATES_MASTER = [
+      {
+        num: "12",
+        type_th: "แผ่นนำสายตา (แดง-เขียว)", type_en: "Demo Plate (Red-Green)",
+        fg: ["#e11d48", "#fb7185", "#f43f5e", "#be123c"],
+        bg: ["#16a34a", "#4ade80", "#22c55e", "#15803d"],
+        choices_th: ["12", "17", "42", "21", "ไม่เห็นตัวเลข", "72"],
+        choices_en: ["12", "17", "42", "21", "Nothing", "72"],
+        note_th: "แผ่นทดสอบพื้นฐานที่คนสายตาปกติและคนตาบอดสีส่วนใหญ่สามารถมองเห็นเลข 12 ได้ชัดเจน",
+        note_en: "Control plate visible to both normal vision and most color-deficient individuals."
+      },
+      {
+        num: "8",
+        type_th: "ทดสอบตาบอดสีแดง-เขียว (ส้ม/เขียว)", type_en: "Red-Green Screening (Orange/Green)",
+        fg: ["#16a34a", "#22c55e", "#4ade80", "#65a30d"],
+        bg: ["#ea580c", "#f97316", "#fb923c", "#d97706"],
+        choices_th: ["3", "8", "6", "9", "ไม่เห็นตัวเลข", "5"],
+        choices_en: ["3", "8", "6", "9", "Nothing", "5"],
+        note_th: "ผู้ที่มีความผิดปกติในการแยกสีแดง-เขียว มักเห็นเลข 8 เป็นเลข 3 หรือมองไม่เห็นเลย",
+        note_en: "Individuals with red-green deficiency often misread 8 as 3 or see no number."
+      },
+      {
+        num: "29",
+        type_th: "ทดสอบตาบอดสีแดง-เขียว (แดง/เขียวมะกอก)", type_en: "Red-Green Screening (Red/Olive)",
+        fg: ["#dc2626", "#ef4444", "#f87171", "#b91c1c"],
+        bg: ["#65a30d", "#84cc16", "#a3e635", "#4d7c0f"],
+        choices_th: ["70", "29", "20", "79", "ไม่เห็นตัวเลข", "26"],
+        choices_en: ["70", "29", "20", "79", "Nothing", "26"],
+        note_th: "ผู้ที่มีภาวะตาบอดสีแดง-เขียว มักอ่านเลข 29 ผิดเป็นเลข 70",
+        note_en: "Those with red-green deficiency frequently read 29 as 70."
+      },
+      {
+        num: "5",
+        type_th: "ทดสอบตาบอดสีเขียว-เหลืองอำพัน", type_en: "Green-Amber Screening",
+        fg: ["#15803d", "#16a34a", "#22c55e", "#047857"],
+        bg: ["#d97706", "#f59e0b", "#fbbf24", "#b45309"],
+        choices_th: ["2", "5", "6", "8", "ไม่เห็นตัวเลข", "3"],
+        choices_en: ["2", "5", "6", "8", "Nothing", "3"],
+        note_th: "ผู้ที่มีความบกพร่องในการรับสีเขียว มักเห็นเลข 5 เป็นเลข 2",
+        note_en: "People with green-cone weakness often perceive 5 as 2."
+      },
+      {
+        num: "74",
+        type_th: "ทดสอบโทนเขียวมรกต-ชมพูแดง", type_en: "Emerald-Rose Screening",
+        fg: ["#059669", "#10b981", "#34d399", "#047857"],
+        bg: ["#e11d48", "#f43f5e", "#fb7185", "#be123c"],
+        choices_th: ["21", "71", "74", "14", "ไม่เห็นตัวเลข", "47"],
+        choices_en: ["21", "71", "74", "14", "Nothing", "47"],
+        note_th: "ผู้ที่แยกสีแดง-เขียวได้ไม่ชัดเจน มักอ่านเลข 74 เป็นเลข 21",
+        note_en: "Red-green deficient viewers commonly misread 74 as 21."
+      },
+      {
+        num: "6",
+        type_th: "ทดสอบตาบอดสีน้ำเงิน-เหลือง (Tritan)", type_en: "Blue-Yellow Screening (Tritan)",
+        fg: ["#2563eb", "#3b82f6", "#60a5fa", "#1d4ed8"],
+        bg: ["#ca8a04", "#eab308", "#facc15", "#a16207"],
+        choices_th: ["6", "8", "9", "5", "ไม่เห็นตัวเลข", "0"],
+        choices_en: ["6", "8", "9", "5", "Nothing", "0"],
+        note_th: "ทดสอบการแยกแยะความต่างระหว่างโทนสีน้ำเงินและสีเหลืองทอง",
+        note_en: "Screens for blue-yellow color discrimination sensitivity."
+      },
+      {
+        num: "45",
+        type_th: "ทดสอบกลุ่มสีม่วงแดง-น้ำตาลเทา", type_en: "Violet-Taupe Screening",
+        fg: ["#9333ea", "#a855f7", "#c084fc", "#7e22ce"],
+        bg: ["#78716c", "#a8a29e", "#57534e", "#854d0e"],
+        choices_th: ["45", "15", "46", "75", "ไม่เห็นตัวเลข", "43"],
+        choices_en: ["45", "15", "46", "75", "Nothing", "43"],
+        note_th: "ทดสอบการแยกสีม่วงออกจากโทนสีน้ำตาลเทาที่มีค่าความสว่างใกล้เคียงกัน",
+        note_en: "Tests separation of violet hues against neutral taupe tones."
+      },
+      {
+        num: "97",
+        type_th: "ทดสอบกลุ่มสีส้มอิฐ-เขียวอมฟ้า", type_en: "Terracotta-Teal Screening",
+        fg: ["#c2410c", "#ea580c", "#fb923c", "#9a3412"],
+        bg: ["#0d9488", "#14b8a6", "#2dd4bf", "#0f766e"],
+        choices_th: ["97", "87", "91", "37", "ไม่เห็นตัวเลข", "67"],
+        choices_en: ["97", "87", "91", "37", "Nothing", "67"],
+        note_th: "ทดสอบความคมชัดในการแยกโทนสีส้มอบอุ่นออกจากสีเขียวอมฟ้า",
+        note_en: "Evaluates contrast sensitivity between warm orange and cool teal."
+      },
+      {
+        num: "16",
+        type_th: "ทดสอบโทนสีพาสเทล (ชมพูอ่อน-เขียวอ่อน)", type_en: "Low-Saturation Pastel Plate",
+        fg: ["#f472b6", "#ec4899", "#db2777", "#f9a8d4"],
+        bg: ["#86efac", "#4ade80", "#bbf7d0", "#22c55e"],
+        choices_th: ["16", "18", "76", "10", "ไม่เห็นตัวเลข", "46"],
+        choices_en: ["16", "18", "76", "10", "Nothing", "46"],
+        note_th: "โทนสีอ่อนที่มีความอิ่มตัวต่ำ ช่วยตรวจสอบการแยกสีในสภาวะแสงจ้า",
+        note_en: "Low-saturation pastel hues test subtle color discrimination."
+      },
+      {
+        num: "3",
+        type_th: "ทดสอบความเปรียบต่างต่ำ (แดงเข้ม-เขียวเข้ม)", type_en: "Dark Contrast (Crimson-Forest)",
+        fg: ["#991b1b", "#b91c1c", "#dc2626", "#7f1d1d"],
+        bg: ["#14532d", "#166534", "#15803d", "#064e3b"],
+        choices_th: ["3", "8", "5", "9", "ไม่เห็นตัวเลข", "2"],
+        choices_en: ["3", "8", "5", "9", "Nothing", "2"],
+        note_th: "ทดสอบการแยกแยะสีเข้มในกลุ่มสีแดงเลือดหมูและสีเขียวเข้ม",
+        note_en: "Tests differentiation of low-luminance crimson and dark green."
+      }
     ];
 
+    let cbInitialized = false;
+    let cbPlates = [];
     let cbIdx = 0;
     let cbScore = 0;
+    let cbAnsweredCurrent = false;
+    let cbHistoryLog = [];
 
-    function initColorBlindTest() {
+    function resetColorBlindTest() {
+      cbInitialized = true;
+      cbPlates = shuffle(CB_PLATES_MASTER);
       cbIdx = 0;
       cbScore = 0;
+      cbAnsweredCurrent = false;
+      cbHistoryLog = [];
+
       document.getElementById("cb-test-box").style.display = "flex";
       document.getElementById("cb-result-box").style.display = "none";
       renderPlate();
     }
 
     function renderPlate() {
-      const plate = CB_PLATES[cbIdx];
-      document.getElementById("cb-step").textContent = `แผ่นที่ ${cbIdx + 1} / ${CB_PLATES.length}`;
-      document.getElementById("cb-score-live").textContent = `ถูก ${cbScore} ข้อ`;
+      cbAnsweredCurrent = false;
+      const plate = cbPlates[cbIdx];
+      const isTh = currentLang === "th";
+
+      document.getElementById("cb-step").textContent = isTh
+        ? `แผ่นที่ ${cbIdx + 1} / ${cbPlates.length}`
+        : `Plate ${cbIdx + 1} / ${cbPlates.length}`;
+      document.getElementById("cb-type-badge").textContent = isTh ? plate.type_th : plate.type_en;
+      document.getElementById("cb-score-live").textContent = isTh
+        ? `ถูก ${cbScore} / ${cbPlates.length}`
+        : `Score ${cbScore} / ${cbPlates.length}`;
+
+      const fb = document.getElementById("cb-feedback");
+      fb.className = "cb-feedback";
+      fb.innerHTML = "";
+      document.getElementById("cb-next-wrap").style.display = "none";
 
       drawIshiharaCanvas(plate.num, plate.fg, plate.bg);
 
       const pad = document.getElementById("cb-options");
       pad.innerHTML = "";
-      plate.choices.forEach(c => {
+      const choices = isTh ? plate.choices_th : plate.choices_en;
+      choices.forEach(c => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "num-btn";
         b.textContent = c;
-        b.onclick = () => answerPlate(c);
+        b.onclick = () => answerPlate(c, b);
         pad.appendChild(b);
       });
     }
@@ -872,24 +2183,22 @@
 
       ctx.clearRect(0, 0, size, size);
 
-      // Offscreen mask for the number
       const mask = document.createElement("canvas");
       mask.width = size;
       mask.height = size;
       const mctx = mask.getContext("2d");
       mctx.fillStyle = "#000";
-      mctx.font = "900 128px sans-serif";
+      mctx.font = "900 132px sans-serif";
       mctx.textAlign = "center";
       mctx.textBaseline = "middle";
       mctx.fillText(numberText, center, center + 6);
       const maskData = mctx.getImageData(0, 0, size, size).data;
 
-      // Pack non-overlapping circles
       const circles = [];
       const minR = 3.2;
-      const maxR = 8.5;
+      const maxR = 8.4;
 
-      for (let attempt = 0; attempt < 4200; attempt++) {
+      for (let attempt = 0; attempt < 4500; attempt++) {
         const angle = Math.random() * Math.PI * 2;
         const dist = Math.sqrt(Math.random()) * (radius - maxR);
         const x = center + Math.cos(angle) * dist;
@@ -900,7 +2209,7 @@
         for (let i = 0; i < circles.length; i++) {
           const dx = x - circles[i].x;
           const dy = y - circles[i].y;
-          const minDist = r + circles[i].r + 1.4;
+          const minDist = r + circles[i].r + 1.35;
           if (dx * dx + dy * dy < minDist * minDist) {
             overlap = true;
             break;
@@ -921,66 +2230,304 @@
       }
     }
 
-    function answerPlate(choice) {
-      if (choice === CB_PLATES[cbIdx].num) cbScore++;
-      if (cbIdx < CB_PLATES.length - 1) {
+    function answerPlate(choice, clickedBtn) {
+      if (cbAnsweredCurrent) return;
+      cbAnsweredCurrent = true;
+
+      const isTh = currentLang === "th";
+      const plate = cbPlates[cbIdx];
+      const isCorrect = choice === plate.num;
+      if (isCorrect) cbScore++;
+
+      cbHistoryLog.push({
+        step: cbIdx + 1,
+        type_th: plate.type_th,
+        type_en: plate.type_en,
+        note_th: plate.note_th,
+        note_en: plate.note_en,
+        correctNum: plate.num,
+        userChoice: choice,
+        isCorrect
+      });
+
+      document.getElementById("cb-score-live").textContent = isTh
+        ? `ถูก ${cbScore} / ${cbPlates.length}`
+        : `Score ${cbScore} / ${cbPlates.length}`;
+
+      const allBtns = document.querySelectorAll("#cb-options .num-btn");
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === plate.num) {
+          btn.classList.add("cb-ok");
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.add("cb-bad");
+        }
+      });
+
+      const fb = document.getElementById("cb-feedback");
+      const note = isTh ? plate.note_th : plate.note_en;
+      if (isCorrect) {
+        fb.className = "cb-feedback show pass";
+        fb.innerHTML = isTh
+          ? `<strong>ถูกต้อง! แผ่นนี้คือเลข "${plate.num}"</strong><br/><span>คุณเลือกตอบ "${choice}" ได้อย่างถูกต้อง — ${note}</span>`
+          : `<strong>Correct! This plate shows "${plate.num}"</strong><br/><span>You selected "${choice}" — ${note}</span>`;
+      } else {
+        fb.className = "cb-feedback show fail";
+        fb.innerHTML = isTh
+          ? `<strong>ไม่ถูกต้อง — แผ่นนี้ที่ถูกต้องคือเลข "${plate.num}"</strong><br/><span>คุณเลือกตอบ "${choice}" — ${note}</span>`
+          : `<strong>Incorrect — The correct number is "${plate.num}"</strong><br/><span>You selected "${choice}" — ${note}</span>`;
+      }
+
+      const nextWrap = document.getElementById("cb-next-wrap");
+      const nextBtn = document.getElementById("cb-next-btn");
+      if (cbIdx === cbPlates.length - 1) {
+        nextBtn.textContent = isTh ? "ดูสรุปผลการทดสอบตาบอดสี" : "View Color Vision Summary";
+      } else {
+        nextBtn.textContent = isTh ? "แผ่นถัดไป →" : "Next Plate →";
+      }
+      nextWrap.style.display = "block";
+    }
+
+    function nextPlate() {
+      if (cbIdx < cbPlates.length - 1) {
         cbIdx++;
         renderPlate();
       } else {
-        document.getElementById("cb-test-box").style.display = "none";
-        const resBox = document.getElementById("cb-result-box");
-        resBox.style.display = "block";
-        const title = document.getElementById("cb-res-title");
-        const desc = document.getElementById("cb-res-desc");
-
-        if (cbScore === CB_PLATES.length) {
-          title.textContent = `ผ่านการทดสอบ (${cbScore}/${CB_PLATES.length} แผ่น)`;
-          desc.textContent = "การมองเห็นและแยกแยะสีของคุณอยู่ในเกณฑ์ปกติ พร้อมสำหรับการทดสอบสมรรถภาพที่กรมการขนส่งทางบก";
-        } else {
-          title.textContent = `ทำได้ ${cbScore} / ${CB_PLATES.length} แผ่น`;
-          desc.textContent = "อาจมีความคลาดเคลื่อนในการแยกแยะสีแดง-เขียว แนะนำให้ปรับความสว่างหน้าจอให้เหมาะสมหรือปรึกษาจักษุแพทย์เพื่อตรวจอย่างละเอียด";
-        }
+        showColorBlindSummary();
       }
     }
 
-    // ==================== LOCAL STORAGE HISTORY ====================
-    const STORAGE_KEY = "kosobkubrod_history_v1";
+    function showColorBlindSummary() {
+      const isTh = currentLang === "th";
+      const total = cbPlates.length;
+      const pct = Math.round((cbScore / total) * 100);
+      const passed = cbScore >= 9;
 
-    function saveHistory(entry) {
-      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      list.unshift(entry);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
-    }
+      // Save Color Blindness result into unified history
+      saveHistory({
+        id: "cb_" + Date.now(),
+        kind: "cb",
+        date: new Date().toLocaleString(isTh ? "th-TH" : "en-US", { dateStyle: "medium", timeStyle: "short" }),
+        category: isTh ? "แบบทดสอบตาบอดสี (Ishihara 10 แผ่น)" : "Ishihara Color Blindness Test (10 Plates)",
+        score: `${cbScore}/${total}`,
+        pct,
+        passed,
+        items: [...cbHistoryLog]
+      });
 
-    function renderHistory() {
-      const container = document.getElementById("history-container");
-      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      document.getElementById("cb-test-box").style.display = "none";
+      const resBox = document.getElementById("cb-result-box");
+      resBox.style.display = "block";
 
-      if (list.length === 0) {
-        container.innerHTML = `<p style="color:var(--muted);text-align:center;padding:1.5rem 0;">ยังไม่มีประวัติการทำข้อสอบ ลองทำแบบทดสอบชุดแรกดูได้เลย</p>`;
-        return;
+      const title = document.getElementById("cb-res-title");
+      const desc = document.getElementById("cb-res-desc");
+
+      if (passed) {
+        title.textContent = isTh
+          ? `ผ่านเกณฑ์ปกติ (${cbScore} / ${total} แผ่น)`
+          : `Normal Color Vision (${cbScore} / ${total} Plates)`;
+        desc.textContent = isTh
+          ? "การมองเห็นและแยกแยะเฉดสีของคุณอยู่ในเกณฑ์ปกติ พร้อมสำหรับการทดสอบสมรรถภาพที่กรมการขนส่งทางบก"
+          : "Your color discrimination appears normal and ready for official driving license vision screening.";
+      } else {
+        title.textContent = isTh
+          ? `ทำได้ ${cbScore} / ${total} แผ่น`
+          : `Scored ${cbScore} / ${total} Plates`;
+        desc.textContent = isTh
+          ? "มีความคลาดเคลื่อนในบางชุดสี แนะนำให้ตรวจสอบความสว่าง/โหมดถนอมสายตาของหน้าจอ หรือปรึกษาจักษุแพทย์เพื่อตรวจอย่างละเอียด"
+          : "Some color plates were misread. Check your display brightness/night-shift settings or consult an optometrist for a formal exam.";
       }
 
-      container.innerHTML = list.map(item => `
-        <div class="review-item" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+      document.getElementById("cb-summary-list").innerHTML = cbHistoryLog.map(item => `
+        <div class="review-item" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
           <div>
-            <div style="font-weight:700;">${item.category}</div>
-            <div style="font-size:0.82rem;color:var(--muted);">${item.date}</div>
+            <div style="font-weight:700;">${isTh ? "แผ่นที่" : "Plate"} ${item.step}: ${isTh ? "เฉลยเลข" : "Answer"} ${item.correctNum}</div>
+            <div style="font-size:0.82rem;color:var(--muted);">${isTh ? item.type_th : item.type_en}</div>
           </div>
-          <div style="text-align:right;">
-            <div style="font-weight:800;">${item.score} (${item.pct}%)</div>
-            <div class="${item.passed ? "tag-pass" : "tag-fail"}" style="font-size:0.82rem;">
-              ${item.passed ? "ผ่านเกณฑ์" : "ไม่ผ่านเกณฑ์"}
-            </div>
+          <div style="text-align:right;font-size:0.88rem;">
+            <div>${isTh ? "ตอบ:" : "Selected:"} <strong>${item.userChoice}</strong></div>
+            <div class="${item.isCorrect ? "tag-pass" : "tag-fail"}">${item.isCorrect ? (isTh ? "ถูกต้อง" : "Correct") : (isTh ? "ผิด" : "Wrong")}</div>
           </div>
         </div>
       `).join("");
     }
 
-    function clearHistory() {
-      localStorage.removeItem(STORAGE_KEY);
+    // ==================== LOCAL STORAGE HISTORY & DETAIL INSPECTOR ====================
+    const STORAGE_KEY = "kosobkubrod_history_v4";
+    let currentHistoryFilter = "all";
+    let selectedHistoryId = null;
+    let hdFilterMode = "all";
+
+    function saveHistory(entry) {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      list.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 40)));
+    }
+
+    function setHistoryFilter(mode) {
+      currentHistoryFilter = mode;
+      document.getElementById("hist-tab-all").classList.toggle("active", mode === "all");
+      document.getElementById("hist-tab-exam").classList.toggle("active", mode === "exam");
+      document.getElementById("hist-tab-cb").classList.toggle("active", mode === "cb");
       renderHistory();
     }
+
+    function renderHistory() {
+      const dict = I18N[currentLang];
+      const container = document.getElementById("history-container");
+      const allList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+      const list = allList.filter(item => {
+        const kind = item.kind || "exam";
+        if (currentHistoryFilter === "all") return true;
+        return kind === currentHistoryFilter;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);text-align:center;padding:1.5rem 0;">${dict.no_history}</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const kind = item.kind || "exam";
+        const typeBadge = kind === "cb"
+          ? `<span class="badge badge-blue">${dict.badge_cb_type}</span>`
+          : `<span class="badge">${dict.badge_exam_type}</span>`;
+
+        return `
+          <div class="history-row" onclick="openHistoryDetail('${item.id}')">
+            <div>
+              <div style="margin-bottom:0.25rem;">${typeBadge}</div>
+              <div style="font-weight:700;">${item.category}</div>
+              <div style="font-size:0.82rem;color:var(--muted);">${item.date}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:800;">${item.score} (${item.pct}%)</div>
+              <div class="${item.passed ? "tag-pass" : "tag-fail"}" style="font-size:0.82rem;">
+                ${item.passed ? dict.pass_label : dict.fail_label}
+              </div>
+              <div style="font-size:0.78rem;color:var(--blue);margin-top:0.2rem;">${dict.click_to_inspect}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openHistoryDetail(recordId) {
+      const dict = I18N[currentLang];
+      const allList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const record = allList.find(r => r.id === recordId);
+      if (!record) return;
+
+      selectedHistoryId = recordId;
+      hdFilterMode = "all";
+      document.getElementById("hd-filter-all").classList.add("active");
+      document.getElementById("hd-filter-wrong").classList.remove("active");
+
+      document.getElementById("history-list-card").style.display = "none";
+      document.getElementById("history-detail-card").style.display = "block";
+
+      document.getElementById("hd-title").textContent = record.category;
+      document.getElementById("hd-meta").textContent = record.date;
+      document.getElementById("hd-score").textContent = record.score;
+      document.getElementById("hd-pct").textContent = `${record.pct}%`;
+
+      const statusEl = document.getElementById("hd-status");
+      statusEl.textContent = record.passed ? dict.pass_label : dict.fail_label;
+      statusEl.style.color = record.passed ? "var(--green)" : "var(--red)";
+
+      renderHistoryDetailItems(record);
+    }
+
+    function setHistoryDetailFilter(mode) {
+      hdFilterMode = mode;
+      document.getElementById("hd-filter-all").classList.toggle("active", mode === "all");
+      document.getElementById("hd-filter-wrong").classList.toggle("active", mode === "wrong");
+
+      const allList = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const record = allList.find(r => r.id === selectedHistoryId);
+      if (record) renderHistoryDetailItems(record);
+    }
+
+    function renderHistoryDetailItems(record) {
+      const dict = I18N[currentLang];
+      const isTh = currentLang === "th";
+      const listEl = document.getElementById("hd-review-list");
+      listEl.innerHTML = "";
+
+      const items = (record.items || []).map((it, idx) => ({ ...it, origOrder: idx + 1 }))
+        .filter(it => hdFilterMode === "all" || !it.isCorrect);
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--green);font-weight:600;padding:1rem 0;">${dict.no_wrong_items}</p>`;
+        return;
+      }
+
+      if (record.kind === "cb") {
+        // Render Color Blindness saved items
+        items.forEach(it => {
+          const typeText = isTh ? (it.type_th || it.type || "") : (it.type_en || it.type || "");
+          const noteText = isTh ? (it.note_th || "") : (it.note_en || "");
+          const div = document.createElement("div");
+          div.className = "review-item";
+          div.innerHTML = `
+            <div style="font-weight:700;margin-bottom:0.35rem;">
+              ${isTh ? "แผ่นที่" : "Plate"} ${it.origOrder}: ${typeText}
+              <span class="${it.isCorrect ? "tag-pass" : "tag-fail"}">[${it.isCorrect ? dict.correct_tag : dict.wrong_tag}]</span>
+            </div>
+            <div style="font-size:0.9rem;color:var(--muted);">
+              ${dict.your_ans} <strong style="color:${it.isCorrect ? "var(--green)" : "var(--red)"};">${it.userChoice}</strong><br/>
+              ${dict.right_ans} <strong style="color:var(--green);">${it.correctNum}</strong>
+              ${noteText ? `<br/><span style="display:inline-block;margin-top:0.25rem;color:#334155;">${dict.explain_lbl} ${noteText}</span>` : ""}
+            </div>
+          `;
+          listEl.appendChild(div);
+        });
+      } else {
+        // Render Driving Exam saved items with full SVG visuals
+        items.forEach(it => {
+          const q = QUESTION_BANK.find(x => x.id === it.qId);
+          if (!q) return;
+          const content = q[currentLang];
+          const userChoiceText = it.selectedOrigIdx !== null ? content.choices[it.selectedOrigIdx] : dict.unanswered;
+          const rightChoiceText = content.choices[q.ans];
+          const visualHtml = (q.visual && VISUALS[q.visual])
+            ? `<div class="review-visual">${VISUALS[q.visual]}</div>`
+            : "";
+
+          const div = document.createElement("div");
+          div.className = "review-item";
+          div.innerHTML = `
+            <div style="font-weight:700;margin-bottom:0.35rem;">
+              ${it.origOrder}. ${content.q}
+              <span class="${it.isCorrect ? "tag-pass" : "tag-fail"}">[${it.isCorrect ? dict.correct_tag : dict.wrong_tag}]</span>
+            </div>
+            ${visualHtml}
+            <div style="font-size:0.9rem;color:var(--muted);">
+              ${dict.your_ans} <strong style="color:${it.isCorrect ? "var(--green)" : "var(--red)"};">${userChoiceText}</strong><br/>
+              ${dict.right_ans} <strong style="color:var(--green);">${rightChoiceText}</strong><br/>
+              <span style="display:inline-block;margin-top:0.25rem;color:#334155;">${dict.explain_lbl} ${content.exp}</span>
+            </div>
+          `;
+          listEl.appendChild(div);
+        });
+      }
+    }
+
+    function closeHistoryDetail() {
+      selectedHistoryId = null;
+      document.getElementById("history-detail-card").style.display = "none";
+      document.getElementById("history-list-card").style.display = "block";
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(STORAGE_KEY);
+      closeHistoryDetail();
+      renderHistory();
+    }
+
+    // Initialize default language and dropdowns on page load
+    setLanguage("th");
   </script>
 </body>
 </html>
